@@ -4,13 +4,13 @@ model: claude-sonnet-4-5-20250929
 
 # Code Review Command
 
-Analiza el código seleccionado enfocándote en:
+Analyze the selected code focusing on:
 
-1. **Correctness**: Bugs potenciales, edge cases no manejados
-2. **Security**: Vulnerabilidades comunes (injection, validation)
-3. **Performance**: Bottlenecks obvios, optimizaciones fáciles
-4. **Maintainability**: Claridad, complejidad, documentación
+1. **Correctness**: Potential bugs, unhandled edge cases
+2. **Security**: Common vulnerabilities (injection, validation)
+3. **Performance**: Obvious bottlenecks, easy optimizations
+4. **Maintainability**: Clarity, complexity, documentation
 
-Proporciona feedback específico con ejemplos de código y prioriza por impacto.
+Provide specific feedback with code examples and prioritize by impact.
 
-**No hagas cambios**, solo analiza y sugiere.
+**Don't make changes**, only analyze and suggest.

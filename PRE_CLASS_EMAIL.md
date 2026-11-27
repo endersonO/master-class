@@ -2,222 +2,222 @@
 
 ---
 
-**Subject:** Master Class Claude Code - Preparación y Materiales 🚀
+**Subject:** Master Class Claude Code - Preparation and Materials 🚀
 
 ---
 
-Hola equipo,
+Hello team,
 
-Nos vemos el **[FECHA]** a las **[HORA]** para la master class de **Claude Code: De Tutorial a Práctica Real**.
+We'll meet on **[DATE]** at **[TIME]** for the master class on **Claude Code: From Tutorial to Real Practice**.
 
-## 📋 Preparación Obligatoria (15-20 minutos)
+## 📋 Required Preparation (15-20 minutes)
 
-Para aprovechar al máximo la sesión, por favor completen estos pasos **ANTES** de la clase:
+To get the most out of the session, please complete these steps **BEFORE** class:
 
-### 1. Instalar Claude Code
+### 1. Install Claude Code
 ```bash
-# En VSCode:
-1. Abrir Extensions (Cmd/Ctrl+Shift+X)
-2. Buscar "Claude Code"
-3. Instalar (versión oficial de Anthropic)
-4. Reiniciar VSCode
+# In VSCode:
+1. Open Extensions (Cmd/Ctrl+Shift+X)
+2. Search for "Claude Code"
+3. Install (official version from Anthropic)
+4. Restart VSCode
 ```
 
-### 2. Configurar API Key
-1. Crear cuenta en: https://console.anthropic.com
-2. Ir a Settings → API Keys
-3. Crear nueva API key
-4. Agregar **$5-10 USD** de créditos (suficiente para la clase y práctica post-clase)
-5. En VSCode: `Cmd/Ctrl+Shift+P` → "Claude: Set API Key"
+### 2. Configure API Key
+1. Create account at: https://console.anthropic.com
+2. Go to Settings → API Keys
+3. Create new API key
+4. Add **$5-10 USD** in credits (enough for class and post-class practice)
+5. In VSCode: `Cmd/Ctrl+Shift+P` → "Claude: Set API Key"
 
-### 3. (Opcional) Lectura Previa
-Si no han usado Claude antes, recomiendo (no obligatorio):
-- Tutorial oficial (15 min): https://docs.anthropic.com/claude/docs/intro-to-claude
+### 3. (Optional) Preliminary Reading
+If you haven't used Claude before, I recommend (not mandatory):
+- Official tutorial (15 min): https://docs.anthropic.com/claude/docs/intro-to-claude
 - Prompt Engineering (10 min): https://docs.anthropic.com/claude/docs/prompt-engineering
 
-**IMPORTANTE:** Aunque ya les pasé el tutorial de Anthropic, esta master class será 100% práctica y basada en casos reales. No voy a repetir teoría.
+**IMPORTANT:** Although I already shared Anthropic's tutorial with you, this master class will be 100% practical and based on real cases. I won't repeat theory.
 
 ---
 
-## 🎯 ¿Qué vamos a cubrir?
+## 🎯 What will we cover?
 
-**NO vamos a hacer:**
-- ❌ Repetir el tutorial oficial
-- ❌ Teoría de AI/ML
-- ❌ "Claude puede hacer todo mágicamente"
+**We will NOT do:**
+- ❌ Repeat the official tutorial
+- ❌ AI/ML theory
+- ❌ "Claude can do everything magically"
 
-**SÍ vamos a hacer:**
-- ✅ Uso real en proyecto complejo (sistema de federated learning con 447 líneas)
-- ✅ Configuraciones que SÍ marcan diferencia (custom commands, .claudeignore)
-- ✅ Errores comunes y cómo evitarlos
-- ✅ Estrategias para reducir costos 50-70%
-- ✅ Integración con Git workflow
-- ✅ 8+ demos en vivo con código real
+**We WILL do:**
+- ✅ Real use in complex project (federated learning system with 447 lines)
+- ✅ Configurations that DO make a difference (custom commands, .claudeignore)
+- ✅ Common mistakes and how to avoid them
+- ✅ Strategies to reduce costs 50-70%
+- ✅ Integration with Git workflow
+- ✅ 8+ live demos with real code
 
 ---
 
-## ⏱️ Agenda (60 minutos)
+## ⏱️ Agenda (60 minutes)
 
-| Tiempo | Tema | Qué aprenderás |
+| Time | Topic | What you'll learn |
 |--------|------|----------------|
-| 0-10 min | Fundamentos | Claude Web vs Code, por qué importa |
-| 10-25 min | Flujo Básico | Comandos, lectura, edición, git |
-| 25-45 min | Avanzado | Custom commands, Plan Mode, optimización |
-| 45-55 min | Tips & FAQ | Troubleshooting, casos reales |
-| 55-60 min | Q&A | Preguntas abiertas |
+| 0-10 min | Fundamentals | Claude Web vs Code, why it matters |
+| 10-25 min | Basic Flow | Commands, reading, editing, git |
+| 25-45 min | Advanced | Custom commands, Plan Mode, optimization |
+| 45-55 min | Tips & FAQ | Troubleshooting, real cases |
+| 55-60 min | Q&A | Open questions |
 
 ---
 
-## 💻 ¿Qué necesitan para la clase?
+## 💻 What you need for class?
 
 **Hardware/Software:**
-- [ ] Laptop con VSCode instalado
-- [ ] Conexión a Internet estable
-- [ ] (Recomendado) Proyecto de código propio para practicar
+- [ ] Laptop with VSCode installed
+- [ ] Stable Internet connection
+- [ ] (Recommended) Own code project to practice with
 
-**Configuración:**
-- [ ] Claude Code instalado ✅
-- [ ] API key configurada ✅
-- [ ] $5-10 USD de créditos en cuenta ✅
+**Configuration:**
+- [ ] Claude Code installed ✅
+- [ ] API key configured ✅
+- [ ] $5-10 USD credits in Anthropic account ✅
 
-**Conocimientos previos:**
-- Experiencia con al menos 1 lenguaje de programación
-- Familiaridad básica con Git
-- Uso de VSCode (o editor similar)
+**Prior knowledge:**
+- Experience with at least 1 programming language
+- Basic familiarity with Git
+- VSCode usage (or similar editor)
 
-**NO se requiere:**
-- Experiencia previa con Claude
-- Conocimiento de AI/ML
-- Subscripción paga (trial es suficiente)
-
----
-
-## 📚 Materiales que recibirán
-
-Después de la clase tendrán acceso a:
-
-1. **Grabación completa** de la sesión (para revisar)
-2. **Cheat Sheet** con todos los comandos y tips
-3. **Custom Commands** (8 comandos listos para usar)
-4. **Plantillas** de .claudeignore optimizadas
-5. **Ejercicios de práctica** para seguir aprendiendo
-
-Todo estará en: **[LINK AL REPO/CARPETA]**
+**NOT required:**
+- Previous experience with Claude
+- AI/ML knowledge
+- Paid subscription (trial is sufficient)
 
 ---
 
-## 🎯 Meta de la Clase
+## 📚 Materials you'll receive
 
-Al terminar, deberían poder:
-- ✅ Usar Claude Code en su trabajo diario
-- ✅ Configurar custom commands para su stack
-- ✅ Reducir costos de API 50%+ con .claudeignore
-- ✅ Seleccionar modelo apropiado (Opus/Sonnet/Haiku) según tarea
-- ✅ Integrar Claude con su Git workflow
-- ✅ Resolver 80% de problemas comunes solos
+After class you'll have access to:
 
----
+1. **Complete recording** of the session (for review)
+2. **Cheat Sheet** with all commands and tips
+3. **Custom Commands** (8 ready-to-use commands)
+4. **Templates** of optimized .claudeignore
+5. **Practice exercises** to continue learning
 
-## 💡 Caso de Uso Real (Preview)
-
-Durante la clase verán cómo usé Claude Code en **AICFL** (sistema de federated learning adaptativo):
-
-**Antes de Claude Code:**
-- 🐛 Bug de race condition: 2 horas debuggeando
-- 📝 Code review: 30 minutos por archivo
-- 🧪 Escribir tests: 45 minutos por módulo
-- 📚 Documentar: tarea pendiente por semanas
-
-**Con Claude Code:**
-- 🐛 Bug detectado: 2 minutos (Claude encontró el race condition)
-- 📝 Code review: 10 segundos (comando `/review`)
-- 🧪 Tests generados: 30 segundos (comando `/test`)
-- 📚 Docs completas: 5 minutos
-
-**Resultado real:** ~60% reducción en tiempo de desarrollo
+Everything will be at: **[LINK TO REPO/FOLDER]**
 
 ---
 
-## 🤔 Preguntas Frecuentes Pre-Clase
+## 🎯 Class Goal
 
-**Q: ¿Cuánto va a costar usar Claude Code después de la clase?**
-A: Depende de tu uso, pero con las optimizaciones que voy a enseñar:
-- Uso ligero: $10-20/mes
-- Uso moderado: $20-40/mes
-- Los primeros $5 (que ya cargaron) duran ~1-2 semanas de práctica
-
-**Q: ¿Es compatible con mi lenguaje/framework?**
-A: Sí, Claude Code soporta todos los lenguajes mainstream: Python, JS/TS, Go, Rust, Java, C++, etc.
-
-**Q: ¿Mi código va a ser usado para entrenar el modelo?**
-A: No. La API comercial de Anthropic NO usa tu código para entrenamiento. Ver: https://www.anthropic.com/legal/commercial-terms
-
-**Q: ¿Reemplaza a GitHub Copilot?**
-A: No, son complementarios:
-- Copilot: autocompletado inline (mientras escribes)
-- Claude Code: refactoring, arquitectura, debugging (cuando piensas)
-
-**Q: ¿Funciona offline?**
-A: No, requiere conexión a API de Anthropic.
-
-**Q: ¿Qué pasa si no puedo completar la preparación a tiempo?**
-A: No hay problema, podrán seguir la clase de todas formas. Solo que aprovecharán más si tienen todo configurado.
+By the end, you should be able to:
+- ✅ Use Claude Code in your daily work
+- ✅ Configure custom commands for your stack
+- ✅ Reduce API costs 50%+ with .claudeignore
+- ✅ Select appropriate model (Opus/Sonnet/Haiku) per task
+- ✅ Integrate Claude with your Git workflow
+- ✅ Solve 80% of common problems on your own
 
 ---
 
-## 📞 Soporte Pre-Clase
+## 💡 Real Use Case (Preview)
 
-Si tienen problemas con la instalación/configuración:
+During class you'll see how I used Claude Code in **AICFL** (adaptive federated learning system):
 
-**Opción 1:** Slack/Discord
-- Canal: #claude-code-help
-- Estaré respondiendo preguntas hasta 1 hora antes de la clase
+**Before Claude Code:**
+- 🐛 Race condition bug: 2 hours debugging
+- 📝 Code review: 30 minutes per file
+- 🧪 Writing tests: 45 minutes per module
+- 📚 Documentation: pending task for weeks
 
-**Opción 2:** Email
-- [tu-email@empresa.com]
-- Respondo en <24 horas
+**With Claude Code:**
+- 🐛 Bug detected: 2 minutes (Claude found the race condition)
+- 📝 Code review: 10 seconds (`/review` command)
+- 🧪 Tests generated: 30 seconds (`/test` command)
+- 📚 Complete docs: 5 minutes
 
-**Opción 3:** Office Hours
-- [DÍA] de [HORA] a [HORA]
+**Real result:** ~60% reduction in development time
+
+---
+
+## 🤔 Pre-Class FAQ
+
+**Q: How much will Claude Code cost after class?**
+A: Depends on your usage, but with the optimizations I'll teach:
+- Light use: $10-20/month
+- Moderate use: $20-40/month
+- The first $5 (that you already loaded) lasts ~1-2 weeks of practice
+
+**Q: Is it compatible with my language/framework?**
+A: Yes, Claude Code supports all mainstream languages: Python, JS/TS, Go, Rust, Java, C++, etc.
+
+**Q: Will my code be used to train the model?**
+A: No. Anthropic's commercial API does NOT use your code for training. See: https://www.anthropic.com/legal/commercial-terms
+
+**Q: Does it replace GitHub Copilot?**
+A: No, they're complementary:
+- Copilot: inline autocomplete (while writing)
+- Claude Code: refactoring, architecture, debugging (when thinking)
+
+**Q: Does it work offline?**
+A: No, requires connection to Anthropic API.
+
+**Q: What if I can't complete preparation on time?**
+A: No problem, you'll be able to follow the class anyway. You'll just get more out of it if everything is configured.
+
+---
+
+## 📞 Pre-Class Support
+
+If you have problems with installation/configuration:
+
+**Option 1:** Slack/Discord
+- Channel: #claude-code-help
+- I'll be answering questions until 1 hour before class
+
+**Option 2:** Email
+- [your-email@company.com]
+- I respond in <24 hours
+
+**Option 3:** Office Hours
+- [DAY] from [TIME] to [TIME]
 - Link: [MEET/ZOOM LINK]
 
 ---
 
-## ✅ Checklist Final
+## ✅ Final Checklist
 
-Por favor confirmen que tienen:
-- [ ] Claude Code instalado en VSCode
-- [ ] API key configurada y probada
-- [ ] Al menos $5 USD de créditos en cuenta Anthropic
-- [ ] (Opcional) Lectura del tutorial oficial completada
+Please confirm you have:
+- [ ] Claude Code installed in VSCode
+- [ ] API key configured and tested
+- [ ] At least $5 USD credits in Anthropic account
+- [ ] (Optional) Official tutorial reading completed
 
-**Confirmen por Slack/email que están listos** (solo un "✅ ready" es suficiente).
-
----
-
-## 🎬 Nos vemos el [FECHA]!
-
-Estoy emocionado de mostrarles cómo Claude Code puede transformar su workflow de desarrollo.
-
-Prepárense para ver código real, bugs reales, y soluciones reales - nada de demos con "hello world" 😄
-
-Si tienen alguna pregunta específica que quieran que cubra en la clase, respóndan a este email.
-
-**¡Nos vemos pronto!**
-
-[Tu Nombre]
-[Tu Título]
+**Confirm via Slack/email that you're ready** (just a "✅ ready" is enough).
 
 ---
 
-P.S. Si ya son usuarios avanzados de Claude Code, igual vengan - voy a mostrar configuraciones y trucos que probablemente no conocen (custom commands avanzados, Plan Mode, optimización de costos).
+## 🎬 See you on [DATE]!
 
-P.P.S. La clase será grabada, pero la participación en vivo es mucho mejor (pueden hacer preguntas en tiempo real).
+I'm excited to show you how Claude Code can transform your development workflow.
+
+Get ready to see real code, real bugs, and real solutions - no "hello world" demos 😄
+
+If you have any specific questions you'd like me to cover in class, reply to this email.
+
+**See you soon!**
+
+[Your Name]
+[Your Title]
 
 ---
 
-**Links de Referencia Rápida:**
-- Console Anthropic: https://console.anthropic.com
-- Docs Claude: https://docs.anthropic.com/claude/docs
-- GitHub Claude Code: https://github.com/anthropics/claude-code
-- Repositorio de materiales: [TU LINK]
+P.S. If you're already an advanced Claude Code user, come anyway - I'll show configurations and tricks you probably don't know (advanced custom commands, Plan Mode, cost optimization).
+
+P.P.S. The class will be recorded, but live participation is much better (you can ask questions in real time).
+
+---
+
+**Quick Reference Links:**
+- Anthropic Console: https://console.anthropic.com
+- Claude Docs: https://docs.anthropic.com/claude/docs
+- Claude Code GitHub: https://github.com/anthropics/claude-code
+- Materials repository: [YOUR LINK]

@@ -1,186 +1,186 @@
 # Quick Start - Master Class Claude Code
 
-## 🚀 Para Comenzar en 5 Minutos
+## 🚀 Get Started in 5 Minutes
 
-### Si Vas a DAR la Clase:
-1. Lee [MASTERCLASS_GUIDE.md](MASTERCLASS_GUIDE.md) completo (15 min)
-2. Crea slides basados en [SLIDES_OUTLINE.md](SLIDES_OUTLINE.md)
-3. Practica demos con [LIVE_DEMO_SCRIPT.md](LIVE_DEMO_SCRIPT.md)
-4. Envía [PRE_CLASS_EMAIL.md](PRE_CLASS_EMAIL.md) 1 semana antes
-5. Después de la clase: envía [POST_CLASS_FOLLOWUP.md](POST_CLASS_FOLLOWUP.md)
+### If You're TEACHING the Class:
+1. Read [MASTERCLASS_GUIDE.md](MASTERCLASS_GUIDE.md) completely (15 min)
+2. Create slides based on [SLIDES_OUTLINE.md](SLIDES_OUTLINE.md)
+3. Practice demos with [LIVE_DEMO_SCRIPT.md](LIVE_DEMO_SCRIPT.md)
+4. Send [PRE_CLASS_EMAIL.md](PRE_CLASS_EMAIL.md) 1 week before
+5. After class: send [POST_CLASS_FOLLOWUP.md](POST_CLASS_FOLLOWUP.md)
 
-### Si Vas a TOMAR la Clase:
-1. Instala Claude Code en VSCode
-2. Configura API key (https://console.anthropic.com)
-3. Agrega $5-10 USD de créditos
-4. Lee [CHEATSHEET.md](CHEATSHEET.md) como referencia rápida
+### If You're TAKING the Class:
+1. Install Claude Code in VSCode
+2. Configure API key (https://console.anthropic.com)
+3. Add $5-10 USD in credits
+4. Read [CHEATSHEET.md](CHEATSHEET.md) as quick reference
 
 ---
 
-## 📁 Estructura del Repositorio
+## 📁 Repository Structure
 
 ```
 masterclass-demo/
 │
-├── README.md                    # Overview completo del proyecto
-├── QUICK_START.md              # Este archivo (start here!)
+├── README.md                    # Complete project overview
+├── QUICK_START.md              # This file (start here!)
 │
-├── 📚 MATERIALES INSTRUCTOR:
-│   ├── MASTERCLASS_GUIDE.md    # Guía detallada (60 min, con timings)
-│   ├── SLIDES_OUTLINE.md       # Template de 20 slides
-│   ├── LIVE_DEMO_SCRIPT.md     # Scripts de demos con prompts copy-paste
-│   ├── PRE_CLASS_EMAIL.md      # Email para enviar 1 semana antes
-│   └── POST_CLASS_FOLLOWUP.md  # Email post-clase con tareas
+├── 📚 INSTRUCTOR MATERIALS:
+│   ├── MASTERCLASS_GUIDE.md    # Detailed guide (60 min, with timings)
+│   ├── SLIDES_OUTLINE.md       # 20-slide template
+│   ├── LIVE_DEMO_SCRIPT.md     # Demo scripts with copy-paste prompts
+│   ├── PRE_CLASS_EMAIL.md      # Email to send 1 week before
+│   └── POST_CLASS_FOLLOWUP.md  # Post-class email with tasks
 │
-├── 📋 MATERIALES ESTUDIANTES:
-│   ├── CHEATSHEET.md           # Referencia rápida (comandos, tips)
-│   └── .claudeignore           # Template de archivos a ignorar
+├── 📋 STUDENT MATERIALS:
+│   ├── CHEATSHEET.md           # Quick reference (commands, tips)
+│   └── .claudeignore           # Template of files to ignore
 │
-└── 🛠️ CONFIGURACIÓN:
-    └── .claude/commands/        # 5 custom commands listos para usar
-        ├── review.md           # Code review automático
+└── 🛠️ CONFIGURATION:
+    └── .claude/commands/        # 5 ready-to-use custom commands
+        ├── review.md           # Automatic code review
         ├── debug.md            # Debugging helper
-        ├── doc.md              # Generación de documentación
+        ├── doc.md              # Documentation generation
         ├── explain.md          # Teaching mode
-        └── test.md             # Generación de tests
+        └── test.md             # Test generation
 ```
 
 ---
 
-## ⏱️ Tiempos Estimados
+## ⏱️ Estimated Times
 
-### Preparación del Instructor:
-- Primera vez dando la clase: **3-4 horas**
-  - Lectura de materiales: 1 hora
-  - Creación de slides: 1 hora
-  - Práctica de demos: 1-2 horas
+### Instructor Preparation:
+- First time teaching class: **3-4 hours**
+  - Reading materials: 1 hour
+  - Creating slides: 1 hour
+  - Practicing demos: 1-2 hours
 
-- Clases subsecuentes: **1 hora** (solo repaso)
+- Subsequent classes: **1 hour** (review only)
 
-### Preparación de Estudiantes:
-- Setup básico: **15-20 minutos**
-- Lectura opcional: **25 minutos**
+### Student Preparation:
+- Basic setup: **15-20 minutes**
+- Optional reading: **25 minutes**
 
 ---
 
-## 🎯 Objetivos de Aprendizaje
+## 🎯 Learning Objectives
 
-Al terminar la master class, los estudiantes podrán:
+By the end of the master class, students will be able to:
 
-**Nivel Básico (Todos):**
-- ✅ Usar Claude Code en VSCode
-- ✅ Comandos esenciales (`/model`, `/clear`, `/memory`)
-- ✅ Hacer ediciones simples con Claude
-- ✅ Crear commits con Claude
+**Basic Level (Everyone):**
+- ✅ Use Claude Code in VSCode
+- ✅ Essential commands (`/model`, `/clear`, `/memory`)
+- ✅ Make simple edits with Claude
+- ✅ Create commits with Claude
 
-**Nivel Intermedio (80%):**
-- ✅ Configurar custom commands
-- ✅ Usar `.claudeignore` efectivamente
-- ✅ Seleccionar modelo apropiado (Opus/Sonnet/Haiku)
-- ✅ Code reviews automáticos
+**Intermediate Level (80%):**
+- ✅ Configure custom commands
+- ✅ Use `.claudeignore` effectively
+- ✅ Select appropriate model (Opus/Sonnet/Haiku)
+- ✅ Automatic code reviews
 
-**Nivel Avanzado (30%):**
-- ✅ Plan Mode para features complejas
-- ✅ Iterar efectivamente con Claude
-- ✅ Optimizar costos de API
-- ✅ Enseñar Claude Code a otros
+**Advanced Level (30%):**
+- ✅ Plan Mode for complex features
+- ✅ Iterate effectively with Claude
+- ✅ Optimize API costs
+- ✅ Teach Claude Code to others
 
 ---
 
 ## 💡 Top 5 Takeaways
 
-1. **"Claude SIEMPRE lee antes de escribir"**
-   - Mejor práctica #1 para ediciones correctas
+1. **"Claude ALWAYS reads before writing"**
+   - Best practice #1 for correct edits
 
-2. **Custom commands = multiplicadores de productividad**
-   - 8 comandos pueden cubrir 80% de tus casos de uso
+2. **Custom commands = productivity multipliers**
+   - 8 commands can cover 80% of your use cases
 
-3. **Model selection = 50-70% ahorro en costos**
-   - Haiku para tareas simples, Sonnet para día a día, Opus para arquitectura
+3. **Model selection = 50-70% cost savings**
+   - Haiku for simple tasks, Sonnet for day-to-day, Opus for architecture
 
-4. **`.claudeignore` no es opcional**
-   - Reduce tokens 40-60%, acelera búsquedas 10x
+4. **`.claudeignore` is not optional**
+   - Reduces tokens 40-60%, speeds up searches 10x
 
-5. **Iteración es normal**
-   - No esperes perfección en primer intento, Claude es colaborativo
+5. **Iteration is normal**
+   - Don't expect perfection on first try, Claude is collaborative
 
 ---
 
-## 🎬 Demos Destacadas
+## 🎬 Featured Demos
 
-Las demos más impactantes (priorizarlas si tienes poco tiempo):
+The most impactful demos (prioritize if short on time):
 
-1. **Demo 2: Code Review Automático** (5 min)
-   - Detecta bugs que humanos extrañan
-   - ROI más obvio
+1. **Demo 2: Automatic Code Review** (5 min)
+   - Detects bugs humans miss
+   - Most obvious ROI
 
-2. **Demo 3: Debugging Interactivo** (7 min)
-   - Muestra el "pensamiento" de Claude
-   - Muy impresionante para audiencia técnica
+2. **Demo 3: Interactive Debugging** (7 min)
+   - Shows Claude's "thinking"
+   - Very impressive for technical audience
 
 3. **Demo 5: Git Integration** (5 min)
-   - Casos de uso inmediato
-   - Todo developer usa git
+   - Immediate use cases
+   - Every developer uses git
 
 4. **Demo 6: Custom Commands** (5 min)
-   - El "secreto" de poder users
-   - Fácil de replicar
+   - The "secret" of power users
+   - Easy to replicate
 
 5. **Demo 7: Plan Mode** (7 min)
-   - Para problemas complejos
-   - Diferenciador vs otras herramientas
+   - For complex problems
+   - Differentiator vs other tools
 
 ---
 
-## 📊 Métricas de Éxito
+## 📊 Success Metrics
 
-### Para Instructor:
-- [ ] 80%+ de asistentes completan setup durante clase
-- [ ] 5+ preguntas de calidad durante sesión
-- [ ] Feedback promedio ≥4/5
-- [ ] 50%+ completan tarea post-clase
+### For Instructor:
+- [ ] 80%+ of attendees complete setup during class
+- [ ] 5+ quality questions during session
+- [ ] Average feedback ≥4/5
+- [ ] 50%+ complete post-class homework
 
-### Para Estudiantes:
-- [ ] Pueden usar Claude Code independientemente
-- [ ] Configuraron ≥3 custom commands
-- [ ] Usaron Claude en 1 tarea real
-- [ ] Recomendarían la herramienta a colegas
-
----
-
-## 🆘 Troubleshooting Rápido
-
-### Problema: Claude Code no responde
-**Solución:**
-1. Verificar API key: Settings → Extensions → Claude Code
-2. Chequear créditos: https://console.anthropic.com
-3. Ver logs: Output panel → Claude Code
-
-### Problema: Ediciones incorrectas
-**Solución:**
-1. Seleccionar código específico antes del prompt
-2. Mencionar path completo: `en server/core/archivo.py`
-3. Pedir a Claude rehacer con más contexto
-
-### Problema: Muy caro
-**Solución:**
-1. Configurar `.claudeignore` agresivamente
-2. Usar Haiku para tareas simples
-3. `/clear` para limpiar contexto innecesario
+### For Students:
+- [ ] Can use Claude Code independently
+- [ ] Configured ≥3 custom commands
+- [ ] Used Claude on 1 real task
+- [ ] Would recommend the tool to colleagues
 
 ---
 
-## 📚 Recursos Clave
+## 🆘 Quick Troubleshooting
 
-**Durante la Clase:**
-- [LIVE_DEMO_SCRIPT.md](LIVE_DEMO_SCRIPT.md) - Prompts exactos para copiar
-- [CHEATSHEET.md](CHEATSHEET.md) - Referencia rápida
+### Problem: Claude Code doesn't respond
+**Solution:**
+1. Verify API key: Settings → Extensions → Claude Code
+2. Check credits: https://console.anthropic.com
+3. See logs: Output panel → Claude Code
 
-**Después de la Clase:**
-- [POST_CLASS_FOLLOWUP.md](POST_CLASS_FOLLOWUP.md) - Tareas y ejercicios
-- https://docs.anthropic.com/claude/docs - Docs oficiales
+### Problem: Incorrect edits
+**Solution:**
+1. Select specific code before prompt
+2. Mention full path: `in server/core/file.py`
+3. Ask Claude to redo with more context
 
-**Soporte Continuo:**
+### Problem: Too expensive
+**Solution:**
+1. Configure `.claudeignore` aggressively
+2. Use Haiku for simple tasks
+3. `/clear` to clear unnecessary context
+
+---
+
+## 📚 Key Resources
+
+**During Class:**
+- [LIVE_DEMO_SCRIPT.md](LIVE_DEMO_SCRIPT.md) - Exact prompts to copy
+- [CHEATSHEET.md](CHEATSHEET.md) - Quick reference
+
+**After Class:**
+- [POST_CLASS_FOLLOWUP.md](POST_CLASS_FOLLOWUP.md) - Tasks and exercises
+- https://docs.anthropic.com/claude/docs - Official docs
+
+**Ongoing Support:**
 - Discord: discord.gg/anthropic
 - GitHub: https://github.com/anthropics/claude-code
 
@@ -188,93 +188,93 @@ Las demos más impactantes (priorizarlas si tienes poco tiempo):
 
 ## ✅ Pre-Flight Checklist
 
-### 30 Minutos Antes de la Clase:
+### 30 Minutes Before Class:
 
-**Setup Técnico:**
-- [ ] Claude Code abierto y funcionando
-- [ ] Proyecto de ejemplo cargado (AICFL o similar)
-- [ ] Custom commands configurados y probados
-- [ ] Git limpio (sin uncommitted changes)
-- [ ] API key con créditos ($5+ mínimo)
+**Technical Setup:**
+- [ ] Claude Code open and working
+- [ ] Example project loaded (AICFL or similar)
+- [ ] Custom commands configured and tested
+- [ ] Git clean (no uncommitted changes)
+- [ ] API key with credits ($5+ minimum)
 
-**Presentación:**
-- [ ] Screen sharing configurado
-- [ ] Zoom al panel de Claude (legible)
+**Presentation:**
+- [ ] Screen sharing configured
+- [ ] Zoom to Claude panel (readable)
 - [ ] Terminal visible
-- [ ] Notificaciones silenciadas
-- [ ] Slides abiertos
+- [ ] Notifications muted
+- [ ] Slides open
 
-**Materiales:**
-- [ ] [LIVE_DEMO_SCRIPT.md](LIVE_DEMO_SCRIPT.md) en pantalla secundaria
-- [ ] Prompts copy-paste listos
-- [ ] Backup screenshots por si API falla
-
----
-
-## 🎓 Certificación (Opcional)
-
-Pueden ofrecer "certificado" simbólico si completan:
-1. ✅ Asistencia a clase completa
-2. ✅ 4 tareas post-clase completadas
-3. ✅ 1 caso de uso real compartido
-4. ✅ Encuesta de feedback
-
-**Template:** Ver [POST_CLASS_FOLLOWUP.md](POST_CLASS_FOLLOWUP.md)
+**Materials:**
+- [ ] [LIVE_DEMO_SCRIPT.md](LIVE_DEMO_SCRIPT.md) on secondary screen
+- [ ] Copy-paste prompts ready
+- [ ] Backup screenshots in case API fails
 
 ---
 
-## 💰 Análisis de Costo-Beneficio
+## 🎓 Certification (Optional)
 
-### Inversión:
-- Preparación instructor: 3-4 horas (primera vez)
-- Tiempo de clase: 1 hora
-- Setup estudiantes: 15-20 min
-- Créditos API para práctica: $5-10
+Can offer symbolic "certificate" if they complete:
+1. ✅ Full class attendance
+2. ✅ 4 post-class tasks completed
+3. ✅ 1 real use case shared
+4. ✅ Feedback survey
 
-### Retorno Esperado (por estudiante):
-- Tiempo de desarrollo: -30 a -60% en tareas específicas
-- Bugs encontrados: +40% antes de producción
+**Template:** See [POST_CLASS_FOLLOWUP.md](POST_CLASS_FOLLOWUP.md)
+
+---
+
+## 💰 Cost-Benefit Analysis
+
+### Investment:
+- Instructor preparation: 3-4 hours (first time)
+- Class time: 1 hour
+- Student setup: 15-20 min
+- API credits for practice: $5-10
+
+### Expected Return (per student):
+- Development time: -30 to -60% on specific tasks
+- Bugs found: +40% before production
 - Test coverage: +20-30%
-- Documentación: De 0 a completo en minutos
+- Documentation: From 0 to complete in minutes
 
-**ROI estimado:** Positivo después de 1-2 semanas de uso
-
----
-
-## 🔄 Mejora Continua
-
-Después de cada clase:
-1. Recolectar feedback (encuesta)
-2. Actualizar materiales basado en preguntas frecuentes
-3. Agregar demos de casos de uso específicos del equipo
-4. Medir impacto real (métricas de productividad)
-
-**Contribuir de vuelta:**
-- Compartir custom commands útiles
-- Documentar casos de uso interesantes
-- Reportar bugs/issues encontrados
+**Estimated ROI:** Positive after 1-2 weeks of use
 
 ---
 
-## 📞 Contacto y Soporte
+## 🔄 Continuous Improvement
 
-**Para usar estos materiales:**
-- Licencia: MIT (usar libremente)
-- Crédito apreciado pero no obligatorio
-- Contribuciones bienvenidas vía PR
+After each class:
+1. Collect feedback (survey)
+2. Update materials based on FAQ
+3. Add demos of team-specific use cases
+4. Measure real impact (productivity metrics)
 
-**Preguntas sobre el material:**
-- GitHub Issues: [link-al-repo]/issues
-- Email: [tu-email]
+**Contribute back:**
+- Share useful custom commands
+- Document interesting use cases
+- Report bugs/issues found
 
 ---
 
-## 🚀 ¡Adelante!
+## 📞 Contact and Support
 
-Tienes todo lo que necesitas para dar una master class exitosa.
+**To use these materials:**
+- License: MIT (use freely)
+- Credit appreciated but not mandatory
+- Contributions welcome via PR
 
-**Siguiente paso:**
-→ Si vas a dar la clase: Abre [MASTERCLASS_GUIDE.md](MASTERCLASS_GUIDE.md)
-→ Si vas a tomarla: Abre [CHEATSHEET.md](CHEATSHEET.md)
+**Questions about the material:**
+- GitHub Issues: [link-to-repo]/issues
+- Email: [your-email]
 
-**¡Mucha suerte! 🎯**
+---
+
+## 🚀 Let's Go!
+
+You have everything you need to give a successful master class.
+
+**Next step:**
+→ If teaching class: Open [MASTERCLASS_GUIDE.md](MASTERCLASS_GUIDE.md)
+→ If taking it: Open [CHEATSHEET.md](CHEATSHEET.md)
+
+**Good luck! 🎯**

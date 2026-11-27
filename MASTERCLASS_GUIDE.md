@@ -1,133 +1,133 @@
-# Master Class: Claude Code en Acción
-## Guía del Instructor - 60 minutos
+# Master Class: Claude Code in Action
+## Instructor Guide - 60 minutes
 
 ---
 
-## 🎯 OBJETIVO
-Mostrar el uso práctico de Claude Code para desarrollo de software, basado en experiencia real con proyectos complejos (AICFL, federated learning).
+## 🎯 OBJECTIVE
+Show practical use of Claude Code for software development, based on real experience with complex projects (AICFL, federated learning).
 
 ---
 
-## 📋 CHECKLIST PRE-CLASE
+## 📋 PRE-CLASS CHECKLIST
 
-- [ ] Tener VSCode abierto con Claude Code instalado
-- [ ] Proyecto AICFL cargado (`/Users/enderson/Documents/AICFL-module/aicfl-core`)
-- [ ] Terminal integrada visible
-- [ ] Custom commands configurados (mostrar `.claude/commands/`)
-- [ ] Git configurado para demos de commits
-- [ ] Tener ejemplo de código con "problema" preparado para debugging
+- [ ] Have VSCode open with Claude Code installed
+- [ ] AICFL project loaded (`/Users/enderson/Documents/AICFL-module/aicfl-core`)
+- [ ] Integrated terminal visible
+- [ ] Custom commands configured (show `.claude/commands/`)
+- [ ] Git configured for commit demos
+- [ ] Have example code with "problem" prepared for debugging
 
 ---
 
-## 🗓️ ESTRUCTURA (60 min)
+## 🗓️ STRUCTURE (60 min)
 
-### BLOQUE 1: Fundamentos (10 min)
+### BLOCK 1: Fundamentals (10 min)
 
-#### 1.1 ¿Qué es Claude Code? (3 min)
-**Mostrar:**
+#### 1.1 What is Claude Code? (3 min)
+**Show:**
 ```bash
 claude --version
 ```
 
-**Explicar diferencias clave:**
+**Explain key differences:**
 | Claude Web | Claude Code |
 |------------|-------------|
-| Chat aislado | Contexto de proyecto completo |
-| Copy-paste manual | Edición directa de archivos |
-| Sin ejecución | Terminal integrado |
-| Gratis/Pro | Requiere API key |
+| Isolated chat | Complete project context |
+| Manual copy-paste | Direct file editing |
+| No execution | Integrated terminal |
+| Free/Pro | Requires API key |
 
-**Demo rápida:**
-- Abrir Claude panel en VSCode (Cmd+Shift+P → "Claude")
-- Mostrar cómo "ve" el workspace completo
+**Quick demo:**
+- Open Claude panel in VSCode (Cmd+Shift+P → "Claude")
+- Show how it "sees" the entire workspace
 
-#### 1.2 Mi Caso de Uso Real (4 min)
-**Compartir pantalla: `cluster_manager.py`**
+#### 1.2 My Real Use Case (4 min)
+**Share screen: `cluster_manager.py`**
 
-Explicar contexto:
-- Proyecto: Sistema de Federated Learning adaptativo (AICFL)
-- Complejidad: 447 líneas, gestión de estado distribuido
-- Desafío: Múltiples patrones ("FEDn v1.0"), sincronización compleja
+Explain context:
+- Project: Adaptive Federated Learning System (AICFL)
+- Complexity: 447 lines, distributed state management
+- Challenge: Multiple patterns ("FEDn v1.0"), complex synchronization
 
-**Prompt en vivo:**
+**Live prompt:**
 ```
-Explícame qué hace el método delete_phase() en cluster_manager.py
-y cuáles son las decisiones de diseño más importantes
+Explain what the delete_phase() method does in cluster_manager.py
+and what are the most important design decisions
 ```
 
-**Resultado esperado:** Claude lee el archivo y explica el algoritmo de eliminación de clusters, mencionando:
+**Expected result:** Claude reads the file and explains the cluster deletion algorithm, mentioning:
 - Threshold-based deletion (DF/th_del)
-- Coordination entre combiners
+- Coordination between combiners
 - Persistent storage pattern
 
-#### 1.3 Primera Regla de Oro (3 min)
-**"Claude siempre lee antes de escribir"**
+#### 1.3 First Golden Rule (3 min)
+**"Claude always reads before writing"**
 
-Mostrar ejemplo MALO vs BUENO:
+Show BAD vs GOOD example:
 ```
-❌ MALO: "Agrega logging al método delete_phase"
-✅ BUENO: "Lee cluster_manager.py y agrega logging al método delete_phase
-          siguiendo el patrón existente del logger"
+❌ BAD: "Add logging to delete_phase method"
+✅ GOOD: "Read cluster_manager.py and add logging to delete_phase method
+          following the existing logger pattern"
 ```
 
 ---
 
-### BLOQUE 2: Flujo de Trabajo Básico (15 min)
+### BLOCK 2: Basic Workflow (15 min)
 
-#### 2.1 Comandos Esenciales (3 min)
-Mostrar en terminal de Claude:
+#### 2.1 Essential Commands (3 min)
+Show in Claude terminal:
 ```bash
-/help      # Ayuda completa
-/model     # Cambiar entre opus/sonnet/haiku
-/clear     # Limpiar conversación (útil para cambiar contexto)
-/memory    # Ver qué recuerda Claude del proyecto
+/help      # Complete help
+/model     # Switch between opus/sonnet/haiku
+/clear     # Clear conversation (useful for context change)
+/memory    # See what Claude remembers about the project
 ```
 
-**Demo interactiva:**
-- Ejecutar `/memory` para mostrar qué "sabe" del proyecto
-- Ejecutar `/model` para enseñar selección de modelo
+**Interactive demo:**
+- Run `/memory` to show what it "knows" about the project
+- Run `/model` to teach model selection
 
-#### 2.2 Lectura Inteligente (4 min)
+#### 2.2 Intelligent Reading (4 min)
 **Prompt:**
 ```
-Encuentra todos los lugares donde se actualiza el estado de un cluster
-en el codebase. Dame una lista con archivo:línea
+Find all places where cluster state is updated
+in the codebase. Give me a list with file:line
 ```
 
-**Mostrar cómo Claude:**
-1. Usa `Grep` tool (ripgrep internamente)
-2. Lee archivos relevantes
-3. Devuelve referencias clickeables: `[cluster_manager.py:378](server/core/cluster_manager.py#L378)`
+**Show how Claude:**
+1. Uses `Grep` tool (ripgrep internally)
+2. Reads relevant files
+3. Returns clickable references: `[cluster_manager.py:378](server/core/cluster_manager.py#L378)`
 
-#### 2.3 Edición Colaborativa (5 min)
-**Caso real: Mejorar un comentario**
+#### 2.3 Collaborative Editing (5 min)
+**Real case: Improve a comment**
 
-Seleccionar líneas 150-160 de `cluster_manager.py` y hacer:
+Select lines 150-160 of `cluster_manager.py` and do:
 
 **Prompt:**
 ```
-Este comentario "Defensive check" no es muy claro.
-Reescríbelo explicando QUÉ puede fallar y POR QUÉ
+This "Defensive check" comment is not very clear.
+Rewrite it explaining WHAT can fail and WHY
 ```
 
-**Observar:**
-- Claude usa `Read` tool primero
-- Usa `Edit` tool (no reescribe todo el archivo)
-- Respeta la indentación exacta
+**Observe:**
+- Claude uses `Read` tool first
+- Uses `Edit` tool (doesn't rewrite entire file)
+- Respects exact indentation
 
 #### 2.4 Git Integration (3 min)
-**Demo de commit inteligente:**
+**Smart commit demo:**
 
-1. Hacer un cambio pequeño (ej: el comentario anterior)
-2. Prompt: `Crea un commit de este cambio`
-3. Observar cómo Claude:
-   - Ejecuta `git status`
-   - Ejecuta `git diff`
-   - Analiza el cambio
-   - Escribe un commit message contextual
-   - Ejecuta `git commit` con Co-Authored-By
+1. Make a small change (e.g., the previous comment)
+2. Prompt: `Create a commit of this change`
+3. Observe how Claude:
+   - Runs `git status`
+   - Runs `git diff`
+   - Analyzes the change
+   - Writes a contextual commit message
+   - Runs `git commit` with Co-Authored-By
 
-**Mensaje esperado:**
+**Expected message:**
 ```
 Improve documentation for cluster deletion safety checks
 
@@ -139,60 +139,60 @@ Co-Authored-By: Claude Sonnet 4.5 <noreply@anthropic.com>
 
 ---
 
-### BLOQUE 3: Características Avanzadas (20 min)
+### BLOCK 3: Advanced Features (20 min)
 
-#### 3.1 Custom Commands - El Poder Real (7 min)
+#### 3.1 Custom Commands - The Real Power (7 min)
 
-**Mostrar estructura:**
+**Show structure:**
 ```bash
 tree .claude/
 .claude/
 └── commands/
-    ├── opus.md       # Tareas complejas
-    ├── sonnet.md     # Trabajo diario
-    ├── haiku.md      # Tareas simples
+    ├── opus.md       # Complex tasks
+    ├── sonnet.md     # Daily work
+    ├── haiku.md      # Simple tasks
     ├── review.md     # Code review
     ├── debug.md      # Debugging helper
-    ├── doc.md        # Documentación
+    ├── doc.md        # Documentation
     ├── explain.md    # Teaching mode
     └── test.md       # Test generation
 ```
 
-**Demo de cada comando:**
+**Demo each command:**
 
 **a) `/review` (2 min)**
-Seleccionar método `_execute_deletion()`:
+Select `_execute_deletion()` method:
 ```
 /review
 ```
 
-Resultado esperado: análisis de:
-- Bug potencial: race condition en message collection
-- Security: validación de delete_clusters input
-- Performance: N+1 queries al leer cluster data
-- Maintainability: función muy larga (70+ líneas)
+Expected result: analysis of:
+- Potential bug: race condition in message collection
+- Security: delete_clusters input validation
+- Performance: N+1 queries when reading cluster data
+- Maintainability: very long function (70+ lines)
 
 **b) `/debug` (2 min)**
 Prompt:
 ```
 /debug
 
-Tengo un error donde algunos clusters se eliminan pero siguen
-apareciendo en la lista de un combiner. ¿Qué puede estar pasando?
+I have an error where some clusters are deleted but still
+appear in a combiner's list. What could be happening?
 ```
 
-Resultado: Claude investiga la sincronización entre:
+Result: Claude investigates synchronization between:
 - Global cluster list (cluster_manager)
 - Per-combiner cluster lists (combiner.clusters)
-- Timing de updates
+- Update timing
 
 **c) `/test` (2 min)**
-Seleccionar método `find_in()`:
+Select `find_in()` method:
 ```
 /test
 ```
 
-Resultado: genera tests tipo:
+Result: generates tests like:
 ```python
 def test_find_in_should_select_clients_below_threshold():
     """When clients have loss <= CB, they should be selected."""
@@ -205,33 +205,33 @@ def test_find_in_should_select_clients_below_threshold():
 ```
 
 **d) `/explain` (1 min)**
-Para documentación o teaching:
+For documentation or teaching:
 ```
 /explain
 
-Seleccionar el método get_cluster_data()
+Select the get_cluster_data() method
 ```
 
 #### 3.2 Plan Mode (5 min)
 
-**Cuándo usarlo:**
-- No sabes exactamente cómo implementar algo
-- Refactoring grande (>3 archivos)
-- Arquitectura de features nuevas
+**When to use it:**
+- You don't know exactly how to implement something
+- Large refactoring (>3 files)
+- New feature architecture
 
 **Demo:**
 ```
-Quiero agregar un mecanismo de backup automático antes de cada
-delete_phase. Entra en plan mode y diseña la solución.
+I want to add an automatic backup mechanism before each
+delete_phase. Enter plan mode and design the solution.
 ```
 
-**Observar cómo Claude:**
-1. Lee archivos relevantes
-2. Identifica puntos de integración
-3. Propone arquitectura
-4. Pide aprobación ANTES de escribir código
+**Observe how Claude:**
+1. Reads relevant files
+2. Identifies integration points
+3. Proposes architecture
+4. Asks for approval BEFORE writing code
 
-**Plan esperado:**
+**Expected plan:**
 ```markdown
 # Plan: Cluster Deletion Backup System
 
@@ -261,29 +261,29 @@ Ready to proceed? [y/n]
 
 #### 3.3 Model Selection Strategy (3 min)
 
-**Tabla de decisión:**
+**Decision table:**
 
-| Modelo | Cuándo usar | Costo relativo | Ejemplo |
+| Model | When to use | Relative cost | Example |
 |--------|-------------|----------------|---------|
-| **Opus 4.5** | Arquitectura compleja, algoritmos nuevos, debugging difícil | 💰💰💰 100% | Diseñar algorithm AICFL nuevo |
-| **Sonnet 3.5** | Trabajo diario, reviews, refactors moderados | 💰 25% | Agregar feature a cluster_manager |
-| **Haiku** | Docs, tests, cambios repetitivos | 💰 10% | Escribir docstrings, formatear |
+| **Opus 4.5** | Complex architecture, new algorithms, difficult debugging | 💰💰💰 100% | Design new AICFL algorithm |
+| **Sonnet 3.5** | Daily work, reviews, moderate refactors | 💰 25% | Add feature to cluster_manager |
+| **Haiku** | Docs, tests, repetitive changes | 💰 10% | Write docstrings, format |
 
-**Demo rápida:**
-1. `/haiku` → `"Documenta todos los métodos de ClusterManager"`
-2. `/sonnet` → `"Refactoriza _execute_deletion para mejor legibilidad"`
-3. `/opus` → `"Diseña un algoritmo de consensus para delete_phase distribuido"`
+**Quick demo:**
+1. `/haiku` → `"Document all ClusterManager methods"`
+2. `/sonnet` → `"Refactor _execute_deletion for better readability"`
+3. `/opus` → `"Design a distributed consensus algorithm for delete_phase"`
 
 #### 3.4 Ignore Patterns (2 min)
 
-**Mostrar `.claudeignore`:**
+**Show `.claudeignore`:**
 ```
 # Python
 __pycache__/
 *.pyc
 .venv/
 
-# Data (suelen ser muy grandes)
+# Data (usually very large)
 *.csv
 data/
 datasets/
@@ -294,185 +294,185 @@ datasets/
 checkpoints/
 ```
 
-**Por qué importa:**
-- Reduce tokens/costo
-- Acelera búsquedas
-- Evita confusión con archivos generados
+**Why it matters:**
+- Reduces tokens/cost
+- Speeds up searches
+- Avoids confusion with generated files
 
-#### 3.5 Pro Tips Rápidos (3 min)
+#### 3.5 Quick Pro Tips (3 min)
 
 **1. Context Comments**
 ```python
-# @claude: Esta función se llama desde 3 lugares diferentes,
-# ten cuidado con breaking changes
+# @claude: This function is called from 3 different places,
+# be careful with breaking changes
 def critical_function():
     pass
 ```
 
-**2. Shift+Enter para Multi-línea**
-(Mostrar escribiendo prompt largo sin enviarlo)
+**2. Shift+Enter for Multi-line**
+(Show writing long prompt without sending)
 
 **3. Selection Matters**
-- Seleccionar código → automáticamente en contexto
-- Útil para "analiza ESTE método específico"
+- Select code → automatically in context
+- Useful for "analyze THIS specific method"
 
 **4. Drag & Drop**
-- Arrastrar imagen de diagrama
-- Claude lo analiza y genera código
+- Drag diagram image
+- Claude analyzes it and generates code
 
 ---
 
-### BLOQUE 4: Troubleshooting y FAQs (10 min)
+### BLOCK 4: Troubleshooting and FAQs (10 min)
 
-#### 4.1 Problemas Comunes (5 min)
+#### 4.1 Common Problems (5 min)
 
-**Problema 1: "Claude modificó el archivo equivocado"**
-- ✅ Solución: Siempre selecciona el código o menciona el path exacto
-- Prompt mejorado: `"Modifica SOLAMENTE el método delete_phase() en server/core/cluster_manager.py"`
+**Problem 1: "Claude modified the wrong file"**
+- ✅ Solution: Always select code or mention exact path
+- Improved prompt: `"Modify ONLY the delete_phase() method in server/core/cluster_manager.py"`
 
-**Problema 2: "Claude no encuentra mi función"**
-- ✅ Solución: Usar `/memory` para ver si el archivo está indexado
-- Si no: `"Lee todos los archivos en server/core/ primero"`
+**Problem 2: "Claude can't find my function"**
+- ✅ Solution: Use `/memory` to see if file is indexed
+- If not: `"Read all files in server/core/ first"`
 
-**Problema 3: "Las ediciones rompieron la indentación"**
-- ✅ Solución: Pedir rehacer: `"La indentación está mal, usa exactamente 4 espacios"`
+**Problem 3: "Edits broke indentation"**
+- ✅ Solution: Ask to redo: `"The indentation is wrong, use exactly 4 spaces"`
 
-**Problema 4: "Claude es muy verboso"**
-- ✅ Solución: Comandos custom con instrucciones de brevedad
-- O: `"Responde en máximo 3 bullet points"`
+**Problem 4: "Claude is too verbose"**
+- ✅ Solution: Custom commands with brevity instructions
+- Or: `"Respond in maximum 3 bullet points"`
 
-**Problema 5: "Cómo deshago un cambio malo"**
-- ✅ Git es tu amigo: `git checkout -- archivo.py`
-- O Cmd+Z en editor (Claude no bloquea undo)
+**Problem 5: "How do I undo a bad change"**
+- ✅ Git is your friend: `git checkout -- file.py`
+- Or Cmd+Z in editor (Claude doesn't block undo)
 
-#### 4.2 Preguntas Frecuentes (5 min)
+#### 4.2 Frequently Asked Questions (5 min)
 
-**Q: ¿Cuánto cuesta?**
-A: Depende del plan API de Anthropic. Para desarrollo activo ~$20-50/mes.
-   Tips para reducir costo:
-   - Usa Haiku para tareas simples
-   - `.claudeignore` bien configurado
-   - `/clear` para limpiar contexto innecesario
+**Q: How much does it cost?**
+A: Depends on Anthropic API plan. For active development ~$20-50/month.
+   Tips to reduce cost:
+   - Use Haiku for simple tasks
+   - Well-configured `.claudeignore`
+   - `/clear` to clean unnecessary context
 
-**Q: ¿Es seguro? ¿Anthropic entrena con mi código?**
-A: No. API comercial ≠ Claude Web. Tu código NO se usa para entrenamiento.
+**Q: Is it safe? Does Anthropic train with my code?**
+A: No. Commercial API ≠ Claude Web. Your code is NOT used for training.
    Ref: https://www.anthropic.com/legal/commercial-terms
 
-**Q: ¿Funciona offline?**
-A: No, requiere conexión a API de Anthropic.
+**Q: Does it work offline?**
+A: No, requires connection to Anthropic API.
 
-**Q: ¿Reemplaza a GitHub Copilot?**
-A: Son complementarios:
-   - Copilot: autocompletado inline, snippets rápidos
-   - Claude Code: refactoring, arquitectura, debugging, revisión
+**Q: Does it replace GitHub Copilot?**
+A: They're complementary:
+   - Copilot: inline autocompletion, quick snippets
+   - Claude Code: refactoring, architecture, debugging, review
 
-**Q: ¿Puedo usar con otros lenguajes?**
-A: Sí, soporta todos los lenguajes mainstream: Python, JS/TS, Go, Rust, Java, etc.
+**Q: Can I use with other languages?**
+A: Yes, supports all mainstream languages: Python, JS/TS, Go, Rust, Java, etc.
 
-**Q: ¿Límite de tamaño de proyecto?**
-A: No hay límite duro, pero proyectos >100k líneas necesitan `.claudeignore` bien configurado.
+**Q: Project size limit?**
+A: No hard limit, but projects >100k lines need well-configured `.claudeignore`.
 
 ---
 
-### BLOQUE 5: Caso Real y Cierre (5 min)
+### BLOCK 5: Real Case and Closing (5 min)
 
-#### 5.1 Caso Real Completo (3 min)
+#### 5.1 Complete Real Case (3 min)
 
-**Historia:**
-"En AICFL tuve un bug donde clusters vacíos se eliminaban inmediatamente,
-causando race conditions cuando devices intentaban unirse.
-Veamos cómo lo resolví con Claude."
+**Story:**
+"In AICFL I had a bug where empty clusters were deleted immediately,
+causing race conditions when devices tried to join.
+Let's see how I solved it with Claude."
 
 **Demo:**
-1. Mostrar el código ANTES (línea comentada con eliminación inmediata)
-2. Prompt usado:
+1. Show code BEFORE (commented line with immediate deletion)
+2. Prompt used:
    ```
-   Los clusters vacíos se eliminan inmediatamente pero deberían
-   tener chance de recibir devices en EST phase.
-   Modifica la lógica para usar DF/th_del también para clusters vacíos.
+   Empty clusters are deleted immediately but should
+   have a chance to receive devices in EST phase.
+   Modify the logic to use DF/th_del also for empty clusters.
    ```
-3. Mostrar código DESPUÉS (la versión actual con MODIFICATION comment)
-4. Explicar que Claude:
-   - Entendió el contexto del algoritmo AICFL
-   - Mantuvo el patrón existente (DF/th_del)
-   - Agregó comentarios explicativos
+3. Show code AFTER (current version with MODIFICATION comment)
+4. Explain that Claude:
+   - Understood the AICFL algorithm context
+   - Maintained existing pattern (DF/th_del)
+   - Added explanatory comments
 
-#### 5.2 Recursos y Next Steps (2 min)
+#### 5.2 Resources and Next Steps (2 min)
 
-**Dónde aprender más:**
-- Docs oficiales: https://docs.anthropic.com/claude/docs/intro-to-claude
+**Where to learn more:**
+- Official docs: https://docs.anthropic.com/claude/docs/intro-to-claude
 - GitHub: https://github.com/anthropics/claude-code
-- Discord comunidad: https://discord.gg/anthropic
+- Community Discord: https://discord.gg/anthropic
 
-**Tarea para audiencia:**
-1. Instalar Claude Code en VSCode
-2. Configurar al menos 3 custom commands
-3. Crear `.claudeignore` para su proyecto
-4. Hacer 1 commit con Claude
+**Task for audience:**
+1. Install Claude Code in VSCode
+2. Configure at least 3 custom commands
+3. Create `.claudeignore` for their project
+4. Make 1 commit with Claude
 
-**Mi configuración de ejemplo:**
-Compartir link a:
-- Repo con custom commands demo
+**My example configuration:**
+Share link to:
+- Repo with demo custom commands
 - `.claudeignore` template
-- Guía rápida de modelos
+- Model quick guide
 
 ---
 
-## 🎬 CIERRE
+## 🎬 CLOSING
 
-**Mensaje final:**
-"Claude Code no reemplaza tu expertise como developer, la amplifica.
-Es como tener un senior engineer disponible 24/7 para:
-- Code review instantáneo
-- Explorar codebases desconocidos
-- Prototipar rápido
-- Aprender patrones nuevos
+**Final message:**
+"Claude Code doesn't replace your expertise as a developer, it amplifies it.
+It's like having a senior engineer available 24/7 for:
+- Instant code review
+- Exploring unknown codebases
+- Rapid prototyping
+- Learning new patterns
 
-La clave está en:
-1. **Contexto claro** (comandos custom, selección, prompts específicos)
-2. **Iteración** (no esperes perfección en primer intento)
-3. **Validación** (TÚ sigues siendo responsable del código final)
+The key is:
+1. **Clear context** (custom commands, selection, specific prompts)
+2. **Iteration** (don't expect perfection on first try)
+3. **Validation** (YOU are still responsible for the final code)
 
-¡Preguntas?"
+Questions?"
 
 ---
 
-## 📊 MÉTRICAS DE ÉXITO
+## 📊 SUCCESS METRICS
 
-Al final de la clase, la audiencia debería poder:
-- [ ] Instalar y configurar Claude Code
-- [ ] Usar comandos básicos (/model, /clear, /help)
-- [ ] Crear al menos 1 custom command
-- [ ] Entender cuándo usar cada modelo
-- [ ] Hacer ediciones básicas con Claude
-- [ ] Integrar con su workflow de git
+At the end of the class, the audience should be able to:
+- [ ] Install and configure Claude Code
+- [ ] Use basic commands (/model, /clear, /help)
+- [ ] Create at least 1 custom command
+- [ ] Understand when to use each model
+- [ ] Make basic edits with Claude
+- [ ] Integrate with their git workflow
 
 ---
 
 ## 🛠️ BACKUP SLIDES/DEMOS
 
-Si sobra tiempo o hay preguntas específicas:
+If there's extra time or specific questions:
 
-### Demo Extra 1: Multi-file Refactoring
-Mostrar refactor que toca 3+ archivos simultáneamente
+### Extra Demo 1: Multi-file Refactoring
+Show refactor that touches 3+ files simultaneously
 
-### Demo Extra 2: Test-Driven Development
-Escribir test primero, pedir a Claude implementar
+### Extra Demo 2: Test-Driven Development
+Write test first, ask Claude to implement
 
-### Demo Extra 3: Documentation Generation
-Generar README completo para módulo
+### Extra Demo 3: Documentation Generation
+Generate complete README for module
 
-### Demo Extra 4: CLI Integration
-Usar claude desde terminal: `claude "refactor this function"`
+### Extra Demo 4: CLI Integration
+Use claude from terminal: `claude "refactor this function"`
 
 ---
 
-## 📝 NOTAS DEL INSTRUCTOR
+## 📝 INSTRUCTOR NOTES
 
-- Mantén prompts VISIBLES en pantalla grande
-- Pausa después de cada demo para preguntas
-- Comparte tu pantalla con zoom al panel de Claude
-- Ten ejemplos de código preparados por si API es lenta
-- Graba la sesión para compartir después
+- Keep prompts VISIBLE on large screen
+- Pause after each demo for questions
+- Share your screen with zoom to Claude panel
+- Have code examples prepared in case API is slow
+- Record the session to share afterwards
 
-**¡Éxito con tu master class! 🚀**
+**Success with your master class! 🚀**

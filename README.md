@@ -1,278 +1,278 @@
-# Master Class: Claude Code - De Tutorial a Práctica Real
+# Master Class: Claude Code - From Tutorial to Real Practice
 
-## 📚 Contenido de Este Repositorio
+## 📚 Repository Content
 
-Este repositorio contiene todos los materiales para una master class de 1 hora sobre Claude Code, enfocada en uso práctico y configuraciones reales basadas en experiencia con proyectos complejos.
+This repository contains all materials for a 1-hour master class on Claude Code, focused on practical use and real configurations based on experience with complex projects.
 
-### Archivos Principales
+### Main Files
 
 1. **[MASTERCLASS_GUIDE.md](MASTERCLASS_GUIDE.md)** ⭐
-   - Guía completa del instructor (60 minutos)
-   - Estructura detallada con timings
-   - Demos paso a paso
-   - Scripts de prompts
-   - Resultados esperados
-   - **→ EMPIEZA AQUÍ si vas a dar la clase**
+   - Complete instructor guide (60 minutes)
+   - Detailed structure with timings
+   - Step-by-step demos
+   - Prompt scripts
+   - Expected results
+   - **→ START HERE if you're teaching the class**
 
 2. **[SLIDES_OUTLINE.md](SLIDES_OUTLINE.md)** 📊
-   - Outline de 20 slides
-   - Diseñado para PowerPoint/Keynote
-   - Incluye tablas comparativas
-   - Ejemplos visuales
-   - Mensajes clave
-   - **→ Usa esto para crear tu presentación**
+   - 20-slide outline
+   - Designed for PowerPoint/Keynote
+   - Includes comparison tables
+   - Visual examples
+   - Key messages
+   - **→ Use this to create your presentation**
 
 3. **[CHEATSHEET.md](CHEATSHEET.md)** 📋
-   - Referencia rápida para asistentes
-   - Comandos esenciales
-   - Plantillas de prompts
+   - Quick reference for attendees
+   - Essential commands
+   - Prompt templates
    - Troubleshooting
-   - Ejercicios de práctica
-   - **→ Comparte esto con tu audiencia**
+   - Practice exercises
+   - **→ Share this with your audience**
 
-### Configuraciones de Ejemplo
+### Example Configurations
 
 4. **[.claude/commands/](\.claude/commands/)** 🛠️
-   - Custom commands listos para usar:
-     - `opus.md` - Para tareas complejas
-     - `sonnet.md` - Trabajo diario
-     - `haiku.md` - Tareas rápidas
-     - `review.md` - Code review automático
+   - Ready-to-use custom commands:
+     - `opus.md` - For complex tasks
+     - `sonnet.md` - Daily work
+     - `haiku.md` - Quick tasks
+     - `review.md` - Automatic code review
      - `debug.md` - Debugging helper
-     - `doc.md` - Generación de docs
+     - `doc.md` - Documentation generation
      - `explain.md` - Teaching mode
-     - `test.md` - Generación de tests
-   - **→ Copia estos a tu proyecto**
+     - `test.md` - Test generation
+   - **→ Copy these to your project**
 
 5. **[.claudeignore](.claudeignore)** 🚫
-   - Template de archivos a ignorar
-   - Optimizado para Python/JS
-   - Reduce costos y mejora performance
-   - **→ Adapta a tu stack**
+   - Template of files to ignore
+   - Optimized for Python/JS
+   - Reduces costs and improves performance
+   - **→ Adapt to your stack**
 
 ---
 
-## 🎯 Objetivo de la Master Class
+## 🎯 Master Class Objective
 
-Mostrar cómo usar Claude Code de manera efectiva en proyectos reales, más allá del tutorial oficial de Anthropic.
+Show how to use Claude Code effectively in real projects, beyond Anthropic's official tutorial.
 
-**Lo que aprenderás:**
-- ✅ Configurar Claude Code para tu workflow
-- ✅ Crear custom commands que amplifican productividad
-- ✅ Seleccionar el modelo correcto para cada tarea (ahorro de costos)
-- ✅ Integrar Claude con Git de manera inteligente
-- ✅ Resolver problemas comunes (troubleshooting)
-- ✅ Casos de uso reales con código complejo
-
----
-
-## 👥 Audiencia
-
-**Nivel:** Intermedio a Avanzado
-- Developers con experiencia en al menos 1 lenguaje
-- Familiaridad básica con Git
-- Idealmente ya leyeron el tutorial de Anthropic
-- VSCode como editor principal
-
-**No es necesario:**
-- Experiencia previa con Claude Code
-- Conocimiento de AI/ML
-- Subscripción paga (puede usar trial)
+**What you'll learn:**
+- ✅ Configure Claude Code for your workflow
+- ✅ Create custom commands that amplify productivity
+- ✅ Select the right model for each task (cost savings)
+- ✅ Integrate Claude with Git intelligently
+- ✅ Solve common problems (troubleshooting)
+- ✅ Real use cases with complex code
 
 ---
 
-## 📋 Preparación Pre-Clase
+## 👥 Audience
 
-### Para el Instructor
+**Level:** Intermediate to Advanced
+- Developers with experience in at least 1 language
+- Basic familiarity with Git
+- Ideally already read Anthropic's tutorial
+- VSCode as primary editor
 
-**1 día antes:**
-- [ ] Revisar MASTERCLASS_GUIDE.md completo
-- [ ] Crear slides basados en SLIDES_OUTLINE.md
-- [ ] Probar todos los demos en tu máquina
-- [ ] Verificar que custom commands funcionen
-- [ ] Preparar repo de ejemplo (o usar AICFL)
-- [ ] Tener API key con créditos suficientes
+**Not required:**
+- Previous experience with Claude Code
+- AI/ML knowledge
+- Paid subscription (can use trial)
 
-**30 min antes:**
-- [ ] Abrir VSCode con Claude Code
-- [ ] Cargar proyecto de ejemplo
-- [ ] Limpiar historial de conversaciones (`/clear`)
-- [ ] Verificar conexión a Internet
-- [ ] Configurar screen sharing (zoom al panel de Claude)
-- [ ] Tener terminal visible
-- [ ] Cerrar notificaciones/apps distractoras
+---
 
-### Para los Asistentes (enviar 1 semana antes)
+## 📋 Pre-Class Preparation
 
-**Requisitos:**
-- [ ] VSCode instalado (última versión)
-- [ ] Extensión "Claude Code" instalada
-- [ ] API key de Anthropic configurada
-  - Crear cuenta: https://console.anthropic.com
-  - Generar API key: Settings → API Keys
-  - Agregar $5-10 de créditos para la clase
-- [ ] Git configurado en su máquina
-- [ ] Proyecto de código propio para practicar (opcional)
+### For the Instructor
 
-**Materiales sugeridos para leer antes:**
-- Tutorial oficial: https://docs.anthropic.com/claude/docs/intro-to-claude
+**1 day before:**
+- [ ] Review complete MASTERCLASS_GUIDE.md
+- [ ] Create slides based on SLIDES_OUTLINE.md
+- [ ] Test all demos on your machine
+- [ ] Verify custom commands work
+- [ ] Prepare example repo (or use AICFL)
+- [ ] Have API key with sufficient credits
+
+**30 min before:**
+- [ ] Open VSCode with Claude Code
+- [ ] Load example project
+- [ ] Clear conversation history (`/clear`)
+- [ ] Verify Internet connection
+- [ ] Configure screen sharing (zoom to Claude panel)
+- [ ] Have terminal visible
+- [ ] Close notifications/distracting apps
+
+### For Attendees (send 1 week before)
+
+**Requirements:**
+- [ ] VSCode installed (latest version)
+- [ ] "Claude Code" extension installed
+- [ ] Anthropic API key configured
+  - Create account: https://console.anthropic.com
+  - Generate API key: Settings → API Keys
+  - Add $5-10 credits for the class
+- [ ] Git configured on their machine
+- [ ] Own code project to practice with (optional)
+
+**Suggested materials to read beforehand:**
+- Official tutorial: https://docs.anthropic.com/claude/docs/intro-to-claude
 - Prompt Engineering: https://docs.anthropic.com/claude/docs/prompt-engineering
-- (Opcional) API Reference: https://docs.anthropic.com/claude/reference
+- (Optional) API Reference: https://docs.anthropic.com/claude/reference
 
 ---
 
-## ⏱️ Agenda (60 minutos)
+## ⏱️ Agenda (60 minutes)
 
-| Tiempo | Bloque | Contenido |
+| Time | Block | Content |
 |--------|--------|-----------|
-| 0-10 | Introducción | Fundamentos, diferencias Claude Web vs Code |
-| 10-25 | Flujo Básico | Comandos, lectura, edición, git integration |
-| 25-45 | Avanzado | Custom commands, Plan Mode, model selection |
-| 45-55 | Tips & FAQ | Troubleshooting, casos reales, Q&A |
-| 55-60 | Cierre | Recursos, tarea, wrap-up |
+| 0-10 | Introduction | Fundamentals, differences Claude Web vs Code |
+| 10-25 | Basic Flow | Commands, reading, editing, git integration |
+| 25-45 | Advanced | Custom commands, Plan Mode, model selection |
+| 45-55 | Tips & FAQ | Troubleshooting, real cases, Q&A |
+| 55-60 | Closing | Resources, homework, wrap-up |
 
 ---
 
 ## 🚀 Quick Start
 
-### Para dar la clase:
+### To teach the class:
 
 ```bash
-# 1. Clonar este repo
-git clone [tu-repo-url]
+# 1. Clone this repo
+git clone [your-repo-url]
 cd masterclass-demo
 
-# 2. Abrir guía del instructor
+# 2. Open instructor guide
 open MASTERCLASS_GUIDE.md
 
-# 3. Crear tus slides
-# Usar SLIDES_OUTLINE.md como base
+# 3. Create your slides
+# Use SLIDES_OUTLINE.md as base
 
-# 4. Copiar custom commands a tu proyecto demo
-cp -r .claude ~/tu-proyecto-demo/
+# 4. Copy custom commands to your demo project
+cp -r .claude ~/your-demo-project/
 
-# 5. Practicar los demos
-# Seguir cada demo en MASTERCLASS_GUIDE.md
+# 5. Practice the demos
+# Follow each demo in MASTERCLASS_GUIDE.md
 ```
 
-### Para asistentes (después de la clase):
+### For attendees (after class):
 
 ```bash
-# 1. Copiar custom commands a tu proyecto
-cp -r .claude ~/tu-proyecto/
+# 1. Copy custom commands to your project
+cp -r .claude ~/your-project/
 
-# 2. Configurar .claudeignore
-cp .claudeignore ~/tu-proyecto/
+# 2. Configure .claudeignore
+cp .claudeignore ~/your-project/
 
-# 3. Abrir cheat sheet
+# 3. Open cheat sheet
 open CHEATSHEET.md
 
-# 4. Hacer ejercicios de práctica
-# Ver sección "Ejercicios" en CHEATSHEET.md
+# 4. Do practice exercises
+# See "Exercises" section in CHEATSHEET.md
 ```
 
 ---
 
-## 📊 Caso de Uso Real (Featured)
+## 📊 Real Use Case (Featured)
 
-### Proyecto: AICFL - Adaptive Federated Learning
+### Project: AICFL - Adaptive Federated Learning
 
-**Contexto:**
-Sistema de machine learning distribuido con 447 líneas en `cluster_manager.py`, manejando:
-- Estado distribuido entre múltiples nodos
-- Sincronización con Redis
-- Algoritmos de clustering dinámico
-- Patrones complejos ("FEDn v1.0")
+**Context:**
+Distributed machine learning system with 447 lines in `cluster_manager.py`, handling:
+- Distributed state across multiple nodes
+- Synchronization with Redis
+- Dynamic clustering algorithms
+- Complex patterns ("FEDn v1.0")
 
-**Cómo Claude Code ayudó:**
+**How Claude Code helped:**
 
-1. **Refactoring seguro**
-   - Identificó dependencias entre métodos
-   - Sugirió separación de concerns
-   - Mantuvo backward compatibility
+1. **Safe refactoring**
+   - Identified dependencies between methods
+   - Suggested separation of concerns
+   - Maintained backward compatibility
 
 2. **Bug fixing**
-   - Bug: Clusters vacíos causaban race conditions
-   - Claude entendió el algoritmo DF/th_del sin explicación
-   - Propuso fix que mantuvo el patrón existente
+   - Bug: Empty clusters caused race conditions
+   - Claude understood the DF/th_del algorithm without explanation
+   - Proposed fix that maintained existing pattern
 
 3. **Code review**
-   - Detectó N+1 queries en data fetching
-   - Identificó posible race condition en message collection
-   - Sugirió mejoras de performance específicas
+   - Detected N+1 queries in data fetching
+   - Identified possible race condition in message collection
+   - Suggested specific performance improvements
 
-4. **Documentación**
-   - Generó docstrings consistentes con el estilo del proyecto
-   - Explicó decisiones de diseño no obvias
-   - Agregó type hints donde faltaban
+4. **Documentation**
+   - Generated docstrings consistent with project style
+   - Explained non-obvious design decisions
+   - Added type hints where missing
 
-**Resultado:**
-- ⏱️ 60% reducción en tiempo de desarrollo
-- 🐛 3 bugs críticos detectados antes de producción
-- 📚 Documentación completa sin esfuerzo manual
-- 🧪 Test coverage aumentó de 40% a 85%
+**Result:**
+- ⏱️ 60% reduction in development time
+- 🐛 3 critical bugs detected before production
+- 📚 Complete documentation without manual effort
+- 🧪 Test coverage increased from 40% to 85%
 
 ---
 
-## 💡 Mejores Prácticas
+## 💡 Best Practices
 
-### 1. Siempre empieza con contexto
+### 1. Always start with context
 ```
-❌ "Arregla el bug"
-✅ "Lee cluster_manager.py y arregla el bug en delete_phase()
-    donde clusters vacíos se eliminan sin esperar devices"
-```
-
-### 2. Usa custom commands consistentemente
-```
-# En lugar de escribir instrucciones cada vez:
-/review     # Para code review
-/test       # Para generar tests
-/debug      # Para investigar errores
+❌ "Fix the bug"
+✅ "Read cluster_manager.py and fix the bug in delete_phase()
+    where empty clusters are deleted without waiting for devices"
 ```
 
-### 3. Selección de modelo inteligente
+### 2. Use custom commands consistently
+```
+# Instead of writing instructions each time:
+/review     # For code review
+/test       # To generate tests
+/debug      # To investigate errors
+```
+
+### 3. Intelligent model selection
 ```python
-# Documentación → Haiku (barato)
+# Documentation → Haiku (cheap)
 /haiku
-"Genera docstrings para todos los métodos"
+"Generate docstrings for all methods"
 
-# Refactoring → Sonnet (balanceado)
+# Refactoring → Sonnet (balanced)
 /sonnet
-"Mejora la legibilidad de esta función"
+"Improve readability of this function"
 
-# Arquitectura → Opus (potente)
+# Architecture → Opus (powerful)
 /opus
-"Diseña un sistema de cache distribuido para este módulo"
+"Design a distributed cache system for this module"
 ```
 
-### 4. Iteración es tu amiga
+### 4. Iteration is your friend
 ```
-1. Prompt inicial → Claude hace cambios
-2. Review manual
-3. "Bien, pero mantén los type hints"
-4. Claude ajusta
-5. "Ahora agrega tests"
-6. Claude completa
+1. Initial prompt → Claude makes changes
+2. Manual review
+3. "Good, but keep the type hints"
+4. Claude adjusts
+5. "Now add tests"
+6. Claude completes
 ```
 
-### 5. .claudeignore bien configurado
+### 5. Well-configured .claudeignore
 ```
-# Ignorar todo lo que no sea código fuente:
+# Ignore everything that's not source code:
 - Build artifacts
 - Virtual environments
 - Data files (CSV, images)
-- Models (pueden ser GB)
+- Models (can be GBs)
 - Logs
 ```
 
 ---
 
-## 🔧 Configuración Avanzada
+## 🔧 Advanced Configuration
 
 ### Hooks (Pre-commit)
 
-Integra Claude con pre-commit hooks:
+Integrate Claude with pre-commit hooks:
 
 ```yaml
 # .pre-commit-config.yaml
@@ -289,7 +289,7 @@ repos:
 
 ### VSCode Settings
 
-Configuración recomendada:
+Recommended configuration:
 
 ```json
 {
@@ -302,134 +302,134 @@ Configuración recomendada:
 
 ---
 
-## 💰 Gestión de Costos
+## 💰 Cost Management
 
-### Comparación de Modelos
+### Model Comparison
 
-| Modelo | Input ($/M tokens) | Output ($/M tokens) | Uso recomendado |
+| Model | Input ($/M tokens) | Output ($/M tokens) | Recommended use |
 |--------|-------------------|---------------------|-----------------|
-| Opus 4.5 | $15 | $75 | 10% del tiempo |
-| Sonnet 3.5 | $3 | $15 | 70% del tiempo |
-| Haiku | $1 | $5 | 20% del tiempo |
+| Opus 4.5 | $15 | $75 | 10% of the time |
+| Sonnet 3.5 | $3 | $15 | 70% of the time |
+| Haiku | $1 | $5 | 20% of the time |
 
-### Tips para reducir costos:
+### Tips to reduce costs:
 
-1. **Usa .claudeignore agresivamente**
-   - Evita leer archivos innecesarios
-   - Ahorro estimado: 40-60%
+1. **Use .claudeignore aggressively**
+   - Avoid reading unnecessary files
+   - Estimated savings: 40-60%
 
-2. **Selecciona modelo apropiado**
-   - Haiku para tareas simples
-   - Ahorro estimado: 30-50%
+2. **Select appropriate model**
+   - Haiku for simple tasks
+   - Estimated savings: 30-50%
 
-3. **Usa /clear para cambiar contexto**
-   - Limpia conversaciones largas
-   - Reduce tokens de contexto
+3. **Use /clear to change context**
+   - Clear long conversations
+   - Reduce context tokens
 
-4. **Custom commands concisos**
-   - Instrucciones claras y breves
-   - Reduce tokens de output
+4. **Concise custom commands**
+   - Clear and brief instructions
+   - Reduce output tokens
 
-**Costo estimado mensual (desarrollo activo):**
-- Uso ligero: $10-20/mes
-- Uso moderado: $20-40/mes
-- Uso intensivo: $40-80/mes
+**Estimated monthly cost (active development):**
+- Light use: $10-20/month
+- Moderate use: $20-40/month
+- Heavy use: $40-80/month
 
 ---
 
 ## 🐛 Troubleshooting
 
-### Claude no responde
-1. Verificar API key: VSCode Settings → Extensions → Claude Code
-2. Revisar créditos: https://console.anthropic.com
-3. Chequear logs: Output panel → Claude Code
+### Claude doesn't respond
+1. Verify API key: VSCode Settings → Extensions → Claude Code
+2. Check credits: https://console.anthropic.com
+3. Check logs: Output panel → Claude Code
 
-### Errores de permisos
-- Aceptar dialog de trust cuando se pide
-- Configuración: `.claude/config.json` → `hasTrustDialogAccepted: true`
+### Permission errors
+- Accept trust dialog when prompted
+- Configuration: `.claude/config.json` → `hasTrustDialogAccepted: true`
 
-### Performance lenta
-- Reducir archivos con `.claudeignore`
-- Usar `/clear` para limpiar contexto
-- Cambiar a modelo más rápido (Haiku)
+### Slow performance
+- Reduce files with `.claudeignore`
+- Use `/clear` to clear context
+- Switch to faster model (Haiku)
 
-### Ediciones incorrectas
-- Seleccionar código específico antes del prompt
-- Mencionar path completo en prompt
-- Revisar con git diff antes de aceptar
-
----
-
-## 📈 Métricas de Éxito
-
-**Después de la clase, los asistentes deberían poder:**
-- [ ] Instalar y configurar Claude Code ✅
-- [ ] Usar comandos básicos (`/model`, `/clear`, `/help`) ✅
-- [ ] Crear al menos 1 custom command ✅
-- [ ] Entender cuándo usar cada modelo ✅
-- [ ] Hacer ediciones básicas con Claude ✅
-- [ ] Integrar Claude con su workflow de git ✅
-- [ ] Configurar `.claudeignore` apropiadamente ✅
-
-**Métricas a medir (1 semana después):**
-- Tiempo de desarrollo reducido: 30-50%
-- Bugs detectados antes de producción: +40%
-- Test coverage aumentado: +20-30%
-- Satisfacción del equipo: encuesta post-clase
+### Incorrect edits
+- Select specific code before prompt
+- Mention full path in prompt
+- Review with git diff before accepting
 
 ---
 
-## 🤝 Contribuciones
+## 📈 Success Metrics
 
-¿Encontraste un error o tienes una mejora?
+**After class, attendees should be able to:**
+- [ ] Install and configure Claude Code ✅
+- [ ] Use basic commands (`/model`, `/clear`, `/help`) ✅
+- [ ] Create at least 1 custom command ✅
+- [ ] Understand when to use each model ✅
+- [ ] Make basic edits with Claude ✅
+- [ ] Integrate Claude with their git workflow ✅
+- [ ] Configure `.claudeignore` appropriately ✅
 
-1. Fork este repo
-2. Crea una branch: `git checkout -b mejora/custom-command-nuevo`
-3. Commit: `git commit -m "Agrega comando para X"`
-4. Push: `git push origin mejora/custom-command-nuevo`
-5. Abre un Pull Request
-
-**Ideas bienvenidas:**
-- Nuevos custom commands
-- Demos adicionales
-- Casos de uso específicos
-- Mejoras de documentación
-
----
-
-## 📄 Licencia
-
-MIT License - Usa libremente para tus master classes.
-
-Si usas este material, agradeceríamos un crédito o link al repo original.
+**Metrics to measure (1 week later):**
+- Development time reduced: 30-50%
+- Bugs detected before production: +40%
+- Test coverage increased: +20-30%
+- Team satisfaction: post-class survey
 
 ---
 
-## 📞 Contacto
+## 🤝 Contributions
 
-**Preguntas sobre el material:**
-- GitHub Issues: [link-al-repo]/issues
-- Email: [tu-email]
+Found an error or have an improvement?
 
-**Preguntas sobre Claude Code:**
-- Docs oficiales: https://docs.anthropic.com
+1. Fork this repo
+2. Create a branch: `git checkout -b improvement/new-custom-command`
+3. Commit: `git commit -m "Add command for X"`
+4. Push: `git push origin improvement/new-custom-command`
+5. Open a Pull Request
+
+**Welcome ideas:**
+- New custom commands
+- Additional demos
+- Specific use cases
+- Documentation improvements
+
+---
+
+## 📄 License
+
+MIT License - Use freely for your master classes.
+
+If you use this material, we'd appreciate a credit or link to the original repo.
+
+---
+
+## 📞 Contact
+
+**Questions about the material:**
+- GitHub Issues: [link-to-repo]/issues
+- Email: [your-email]
+
+**Questions about Claude Code:**
+- Official docs: https://docs.anthropic.com
 - Discord: discord.gg/anthropic
 - GitHub: https://github.com/anthropics/claude-code
 
 ---
 
-## 🎓 Recursos Adicionales
+## 🎓 Additional Resources
 
-### Lecturas Recomendadas
+### Recommended Reading
 - [Anthropic Prompt Engineering Guide](https://docs.anthropic.com/claude/docs/prompt-engineering)
 - [Claude Code Best Practices](https://docs.anthropic.com/claude/docs/claude-code-best-practices)
-- [Constitutional AI Paper](https://arxiv.org/abs/2212.08073) (para entender cómo funciona)
+- [Constitutional AI Paper](https://arxiv.org/abs/2212.08073) (to understand how it works)
 
 ### Videos
-- [Claude Code Introduction](https://youtube.com/watch?v=xxx) (oficial)
+- [Claude Code Introduction](https://youtube.com/watch?v=xxx) (official)
 - [Advanced Claude Code Workflows](https://youtube.com/watch?v=yyy)
 
-### Comunidad
+### Community
 - Reddit: r/ClaudeAI
 - Twitter: @AnthropicAI
 - LinkedIn: Anthropic AI
@@ -439,24 +439,24 @@ Si usas este material, agradeceríamos un crédito o link al repo original.
 ## ✨ Changelog
 
 ### v1.0 (2026-01-12)
-- ✅ Guía inicial del instructor
+- ✅ Initial instructor guide
 - ✅ 20 slides outline
-- ✅ Cheat sheet completo
+- ✅ Complete cheat sheet
 - ✅ 8 custom commands
 - ✅ .claudeignore template
-- ✅ Caso de uso real (AICFL)
+- ✅ Real use case (AICFL)
 
-### Próximas mejoras
+### Upcoming improvements
 - [ ] Video demos
-- [ ] Ejercicios interactivos
-- [ ] Más custom commands por stack (React, Go, etc)
-- [ ] Integración con CI/CD
+- [ ] Interactive exercises
+- [ ] More custom commands per stack (React, Go, etc)
+- [ ] CI/CD integration
 
 ---
 
-**¡Éxito con tu master class! 🚀**
+**Success with your master class! 🚀**
 
-Si te fue útil, considera:
-- ⭐ Star en GitHub
-- 🐦 Compartir en Twitter
-- 💬 Feedback en Issues
+If it was useful, consider:
+- ⭐ Star on GitHub
+- 🐦 Share on Twitter
+- 💬 Feedback in Issues

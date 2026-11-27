@@ -1,410 +1,410 @@
 # Master Class Instructor Checklist ✅
 
-Imprime o ten en pantalla secundaria durante la clase.
+Print or have on secondary screen during class.
 
 ---
 
-## 📅 1 SEMANA ANTES
+## 📅 1 WEEK BEFORE
 
-- [ ] Enviar [PRE_CLASS_EMAIL.md](PRE_CLASS_EMAIL.md) a todos los asistentes
-- [ ] Crear evento en calendario con:
-  - Link de Zoom/Meet
-  - Link al repositorio de materiales
-  - Recordatorio 1 día antes
-- [ ] Crear canal de Slack/Discord: #claude-code-masterclass
-- [ ] Preparar Google Form para feedback post-clase
-
----
-
-## 📅 3 DÍAS ANTES
-
-- [ ] Crear slides basados en [SLIDES_OUTLINE.md](SLIDES_OUTLINE.md)
-- [ ] Revisar [MASTERCLASS_GUIDE.md](MASTERCLASS_GUIDE.md) completo
-- [ ] Practicar demos principales (al menos 2-3 y 6-7)
-- [ ] Verificar que custom commands funcionen
-- [ ] Preparar proyecto de ejemplo (AICFL o similar)
+- [ ] Send [PRE_CLASS_EMAIL.md](PRE_CLASS_EMAIL.md) to all attendees
+- [ ] Create calendar event with:
+  - Zoom/Meet link
+  - Link to materials repository
+  - Reminder 1 day before
+- [ ] Create Slack/Discord channel: #claude-code-masterclass
+- [ ] Prepare Google Form for post-class feedback
 
 ---
 
-## 📅 1 DÍA ANTES
+## 📅 3 DAYS BEFORE
 
-- [ ] Enviar recordatorio con:
-  - Link de la sesión
-  - Checklist de preparación
-  - Link al cheat sheet
-- [ ] Revisar preguntas en Slack (si las hay)
-- [ ] Probar screen sharing + audio en Zoom/Meet
-- [ ] Descargar backup de slides (por si internet falla)
+- [ ] Create slides based on [SLIDES_OUTLINE.md](SLIDES_OUTLINE.md)
+- [ ] Review complete [MASTERCLASS_GUIDE.md](MASTERCLASS_GUIDE.md)
+- [ ] Practice main demos (at least 2-3 and 6-7)
+- [ ] Verify custom commands work
+- [ ] Prepare example project (AICFL or similar)
 
 ---
 
-## 🌅 DÍA DE LA CLASE - MAÑANA
+## 📅 1 DAY BEFORE
 
-- [ ] Revisar [LIVE_DEMO_SCRIPT.md](LIVE_DEMO_SCRIPT.md)
-- [ ] Copiar prompts importantes a documento de notas
-- [ ] Hacer dry-run mental de los 3 demos principales
-- [ ] Verificar que tienes $5+ de créditos en API
-- [ ] Cargar batería de laptop 100%
+- [ ] Send reminder with:
+  - Session link
+  - Preparation checklist
+  - Link to cheat sheet
+- [ ] Review questions on Slack (if any)
+- [ ] Test screen sharing + audio on Zoom/Meet
+- [ ] Download backup slides (in case internet fails)
 
 ---
 
-## ⏰ 30 MINUTOS ANTES
+## 🌅 CLASS DAY - MORNING
 
-### Setup Técnico
+- [ ] Review [LIVE_DEMO_SCRIPT.md](LIVE_DEMO_SCRIPT.md)
+- [ ] Copy important prompts to notes document
+- [ ] Mental dry-run of the 3 main demos
+- [ ] Verify you have $5+ API credits
+- [ ] Charge laptop battery 100%
+
+---
+
+## ⏰ 30 MINUTES BEFORE
+
+### Technical Setup
 
 **VSCode:**
-- [ ] Claude Code abierto y funcionando
-- [ ] Proyecto AICFL (o demo) cargado
-- [ ] Historial limpio: `/clear` ejecutado
-- [ ] Custom commands configurados en `.claude/commands/`
-- [ ] `.claudeignore` configurado
-- [ ] Panel de Claude visible y con buen zoom
-- [ ] Terminal integrado visible
+- [ ] Claude Code open and working
+- [ ] AICFL (or demo) project loaded
+- [ ] Clean history: `/clear` executed
+- [ ] Custom commands configured in `.claude/commands/`
+- [ ] `.claudeignore` configured
+- [ ] Claude panel visible with good zoom
+- [ ] Integrated terminal visible
 
 **Git:**
-- [ ] Directorio limpio: `git status` sin cambios pendientes
-- [ ] Branch nueva para demos: `git checkout -b demo-masterclass`
-- [ ] Commit inicial hecho por si necesitas reset
+- [ ] Clean directory: `git status` without pending changes
+- [ ] New branch for demos: `git checkout -b demo-masterclass`
+- [ ] Initial commit made in case you need reset
 
-**Sistema:**
-- [ ] Cerrar apps innecesarias
-- [ ] Silenciar notificaciones (Do Not Disturb)
-- [ ] Cerrar email/Slack/mensajes
-- [ ] WiFi estable (cable ethernet si es posible)
-- [ ] Batería cargada + conectada
+**System:**
+- [ ] Close unnecessary apps
+- [ ] Mute notifications (Do Not Disturb)
+- [ ] Close email/Slack/messages
+- [ ] Stable WiFi (ethernet cable if possible)
+- [ ] Charged battery + plugged in
 
-### Presentación
+### Presentation
 
-- [ ] Zoom/Meet abierto 15 min antes
-- [ ] Screen sharing probado (compartir ventana, no toda la pantalla)
-- [ ] Audio probado (micrófono + altavoces)
-- [ ] Cámara funcionando (opcional)
-- [ ] Recording configurado (grabar en la nube)
+- [ ] Zoom/Meet open 15 min before
+- [ ] Screen sharing tested (share window, not entire screen)
+- [ ] Audio tested (microphone + speakers)
+- [ ] Camera working (optional)
+- [ ] Recording configured (record in cloud)
 
-### Materiales
+### Materials
 
-- [ ] Slides abiertos en pantalla principal
-- [ ] [LIVE_DEMO_SCRIPT.md](LIVE_DEMO_SCRIPT.md) en pantalla secundaria
-- [ ] [CHEATSHEET.md](CHEATSHEET.md) abierto (por si preguntan)
-- [ ] Prompts copy-paste listos en documento de notas
-- [ ] Backup screenshots de cada demo (por si API falla)
+- [ ] Slides open on main screen
+- [ ] [LIVE_DEMO_SCRIPT.md](LIVE_DEMO_SCRIPT.md) on secondary screen
+- [ ] [CHEATSHEET.md](CHEATSHEET.md) open (in case asked)
+- [ ] Copy-paste prompts ready in notes document
+- [ ] Backup screenshots of each demo (in case API fails)
 
-### Verificaciones Finales
+### Final Verifications
 
-- [ ] API key válida: ejecutar `/memory` en Claude
-- [ ] Custom commands funcionan: probar `/review`
-- [ ] Git funciona: ejecutar `git status`
-- [ ] Screen sharing legible: texto de Claude panel se ve claro
-- [ ] Hora correcta: sincronizado para empezar puntual
-
----
-
-## 🎬 DURANTE LA CLASE (60 min)
-
-### Introducción (10 min)
-
-- [ ] ⏱️ 0:00 - Bienvenida y presentación personal
-- [ ] ⏱️ 0:02 - Objetivo de la clase (no repetir tutorial)
-- [ ] ⏱️ 0:04 - Quick poll: ¿Quién ya usó Claude Code?
-- [ ] ⏱️ 0:05 - Claude Web vs Claude Code (tabla comparativa)
-- [ ] ⏱️ 0:07 - Tu caso real: proyecto AICFL (mostrar complejidad)
-- [ ] ⏱️ 0:09 - Regla de oro: "Claude lee antes de escribir"
-- [ ] ⏱️ 0:10 - Preview de agenda
-
-**Pausar para preguntas rápidas**
+- [ ] Valid API key: execute `/memory` in Claude
+- [ ] Custom commands work: test `/review`
+- [ ] Git works: execute `git status`
+- [ ] Screen sharing readable: Claude panel text is clear
+- [ ] Correct time: synchronized to start on time
 
 ---
 
-### Flujo Básico (15 min)
+## 🎬 DURING CLASS (60 min)
 
-- [ ] ⏱️ 0:10 - Demo 1: Exploración de código (5 min)
-  - Prompt: "Analiza cluster_manager.py..."
-  - Mostrar herramientas que usa Claude (Read, Grep)
-  - Resaltar referencias clickeables
+### Introduction (10 min)
 
-- [ ] ⏱️ 0:15 - Comandos esenciales (3 min)
-  - Ejecutar `/help`, `/model`, `/memory`
-  - Explicar cuándo usar cada uno
+- [ ] ⏱️ 0:00 - Welcome and personal introduction
+- [ ] ⏱️ 0:02 - Class objective (not repeating tutorial)
+- [ ] ⏱️ 0:04 - Quick poll: Who has used Claude Code?
+- [ ] ⏱️ 0:05 - Claude Web vs Claude Code (comparison table)
+- [ ] ⏱️ 0:07 - Your real case: AICFL project (show complexity)
+- [ ] ⏱️ 0:09 - Golden rule: "Claude reads before writing"
+- [ ] ⏱️ 0:10 - Preview agenda
 
-- [ ] ⏱️ 0:18 - Demo 4: Edición colaborativa (5 min)
-  - Seleccionar código
-  - Prompt: "Mejora este comentario..."
-  - Mostrar Read → Edit workflow
-  - Verificar con `git diff`
+**Pause for quick questions**
+
+---
+
+### Basic Flow (15 min)
+
+- [ ] ⏱️ 0:10 - Demo 1: Code exploration (5 min)
+  - Prompt: "Analyze cluster_manager.py..."
+  - Show tools Claude uses (Read, Grep)
+  - Highlight clickable references
+
+- [ ] ⏱️ 0:15 - Essential commands (3 min)
+  - Execute `/help`, `/model`, `/memory`
+  - Explain when to use each
+
+- [ ] ⏱️ 0:18 - Demo 4: Collaborative editing (5 min)
+  - Select code
+  - Prompt: "Improve this comment..."
+  - Show Read → Edit workflow
+  - Verify with `git diff`
 
 - [ ] ⏱️ 0:23 - Demo 5: Git integration (5 min)
-  - Prompt: "Crea un commit de este cambio"
-  - Observar análisis de Claude
-  - Mostrar commit message resultante
+  - Prompt: "Create a commit of this change"
+  - Observe Claude's analysis
+  - Show resulting commit message
 
-- [ ] ⏱️ 0:25 - Buffer para preguntas (2 min)
+- [ ] ⏱️ 0:25 - Buffer for questions (2 min)
 
-**Checkpoint: ¿Todos entienden el flujo básico?**
+**Checkpoint: Does everyone understand basic flow?**
 
 ---
 
-### Características Avanzadas (20 min)
+### Advanced Features (20 min)
 
 - [ ] ⏱️ 0:27 - Intro custom commands (2 min)
-  - Mostrar estructura `.claude/commands/`
-  - "Son como asistentes especializados"
+  - Show `.claude/commands/` structure
+  - "They're like specialized assistants"
 
 - [ ] ⏱️ 0:29 - Demo 2: /review (3 min)
-  - Seleccionar método complejo
-  - Ejecutar `/review`
-  - Resaltar bugs encontrados
-  - ROI obvio
+  - Select complex method
+  - Execute `/review`
+  - Highlight bugs found
+  - Obvious ROI
 
 - [ ] ⏱️ 0:32 - Demo 6B: /test (2 min)
-  - Seleccionar función
-  - Ejecutar `/test`
-  - Mostrar tests generados
+  - Select function
+  - Execute `/test`
+  - Show generated tests
 
 - [ ] ⏱️ 0:34 - Demo 6C: Model switching (3 min)
-  - Mismo prompt con Haiku, Sonnet, Opus
-  - Comparar calidad y costo
-  - Tabla de decisión
+  - Same prompt with Haiku, Sonnet, Opus
+  - Compare quality and cost
+  - Decision table
 
 - [ ] ⏱️ 0:37 - Demo 7: Plan Mode (7 min)
-  - Prompt: "Diseña sistema de backup..."
-  - Mostrar exploración de Claude
-  - Resaltar plan detallado ANTES de codear
-  - Punto clave: ahorra refactorings
+  - Prompt: "Design backup system..."
+  - Show Claude's exploration
+  - Highlight detailed plan BEFORE coding
+  - Key point: saves refactorings
 
 - [ ] ⏱️ 0:44 - Demo 8: .claudeignore (3 min)
-  - Mostrar `/memory` antes
-  - Configurar .claudeignore
-  - Mostrar `/memory` después
-  - Resaltar ahorro de costos
+  - Show `/memory` before
+  - Configure .claudeignore
+  - Show `/memory` after
+  - Highlight cost savings
 
-**Pausar para preguntas (2-3 min)**
+**Pause for questions (2-3 min)**
 
 ---
 
-### Tips y Troubleshooting (10 min)
+### Tips and Troubleshooting (10 min)
 
 - [ ] ⏱️ 0:47 - Context comments (1 min)
-  - Ejemplo: `# @claude: esta función es crítica`
+  - Example: `# @claude: this function is critical`
 
-- [ ] ⏱️ 0:48 - Top 5 problemas comunes (3 min)
-  - Archivo equivocado → selección
-  - No encuentra función → `/memory`
-  - Indentación rota → especificar espacios
-  - Muy verboso → custom commands
-  - Cómo deshacer → git/Cmd+Z
+- [ ] ⏱️ 0:48 - Top 5 common problems (3 min)
+  - Wrong file → selection
+  - Can't find function → `/memory`
+  - Broken indentation → specify spaces
+  - Too verbose → custom commands
+  - How to undo → git/Cmd+Z
 
-- [ ] ⏱️ 0:51 - Demo 3: Debugging (si hay tiempo) (4 min)
-  - Prompt: bug de race condition
-  - Mostrar investigación de Claude
-  - Resaltar pair programming feeling
+- [ ] ⏱️ 0:51 - Demo 3: Debugging (if time allows) (4 min)
+  - Prompt: race condition bug
+  - Show Claude's investigation
+  - Highlight pair programming feeling
 
-- [ ] ⏱️ 0:55 - FAQ rápido (2 min)
-  - Costo
-  - Seguridad
+- [ ] ⏱️ 0:55 - Quick FAQ (2 min)
+  - Cost
+  - Security
   - Offline
   - vs Copilot
 
 ---
 
-### Cierre (5 min)
+### Closing (5 min)
 
-- [ ] ⏱️ 0:57 - Caso real completo (2 min)
-  - Bug de AICFL resuelto
-  - Antes/después con tiempos
+- [ ] ⏱️ 0:57 - Complete real case (2 min)
+  - AICFL bug resolved
+  - Before/after with times
 
-- [ ] ⏱️ 0:59 - Recursos y next steps (1 min)
-  - Link a repo
-  - Tarea de la semana
+- [ ] ⏱️ 0:59 - Resources and next steps (1 min)
+  - Link to repo
+  - Week's homework
   - Office hours
 
-- [ ] ⏱️ 1:00 - Top 5 takeaways (30 seg)
-  - Lee antes de escribir
+- [ ] ⏱️ 1:00 - Top 5 takeaways (30 sec)
+  - Reads before writing
   - Custom commands
   - Model selection
   - .claudeignore
-  - Iteración es normal
+  - Iteration is normal
 
-- [ ] ⏱️ 1:00 - Q&A abierto (hasta que se acaben preguntas)
-
----
-
-## 🚨 Contingencias
-
-### Si API de Claude está lenta/caída:
-- [ ] Usar screenshots de backup
-- [ ] Explicar el proceso teórico
-- [ ] Más tiempo para Q&A
-- [ ] Ofrecer demo 1-on-1 después
-
-### Si vas atrasado (más de 5 min):
-- [ ] Skip Demo 8 (.claudeignore) - mencionar en slides
-- [ ] Skip Demo 3 (debugging) - compartir script
-- [ ] Acelerar FAQ - compartir cheat sheet
-- [ ] Reducir buffer entre secciones
-
-### Si vas adelantado (sobran >5 min):
-- [ ] Demo extra: Multi-file refactoring
-- [ ] Q&A extendido
-- [ ] Casos de uso específicos del equipo
-- [ ] Tour por docs de Anthropic
-
-### Si hay pregunta que no sabes responder:
-- [ ] Admitir que no sabes (está bien!)
-- [ ] "Excelente pregunta, la investigo y les respondo en Slack"
-- [ ] Anotar para follow-up
-- [ ] Seguir adelante
+- [ ] ⏱️ 1:00 - Open Q&A (until questions run out)
 
 ---
 
-## 📊 DESPUÉS DE LA CLASE
+## 🚨 Contingencies
 
-### Inmediatamente (5 min)
+### If Claude API is slow/down:
+- [ ] Use backup screenshots
+- [ ] Explain theoretical process
+- [ ] More time for Q&A
+- [ ] Offer 1-on-1 demo later
 
-- [ ] Parar grabación
-- [ ] Guardar chat de preguntas
-- [ ] Anotar feedback recibido en vivo
-- [ ] Agradecer a asistentes
+### If running late (more than 5 min):
+- [ ] Skip Demo 8 (.claudeignore) - mention in slides
+- [ ] Skip Demo 3 (debugging) - share script
+- [ ] Speed up FAQ - share cheat sheet
+- [ ] Reduce buffer between sections
 
-### Mismo Día (30 min)
+### If running early (more than 5 min left):
+- [ ] Extra demo: Multi-file refactoring
+- [ ] Extended Q&A
+- [ ] Team-specific use cases
+- [ ] Tour through Anthropic docs
 
-- [ ] Subir grabación (YouTube/Drive)
-- [ ] Enviar [POST_CLASS_FOLLOWUP.md](POST_CLASS_FOLLOWUP.md)
-- [ ] Compartir link a materiales
-- [ ] Publicar Google Form de feedback
-
-### Próximos 3 Días
-
-- [ ] Responder preguntas en Slack
-- [ ] Consolidar feedback de encuesta
-- [ ] Actualizar materiales según feedback
-- [ ] Preparar office hours (si ofreciste)
-
-### 1 Semana Después
-
-- [ ] Enviar recordatorio de tarea
-- [ ] Revisar quién completó ejercicios
-- [ ] Compartir best practices descubiertas por el equipo
-- [ ] Planear sesión avanzada (si hay interés)
-
-### 1 Mes Después
-
-- [ ] Pedir métricas de impacto
-- [ ] Casos de éxito del equipo
-- [ ] Identificar power users para future trainings
-- [ ] Documentar ROI real
+### If there's a question you don't know:
+- [ ] Admit you don't know (it's okay!)
+- [ ] "Excellent question, I'll research it and respond on Slack"
+- [ ] Note for follow-up
+- [ ] Move forward
 
 ---
 
-## 📈 Métricas de Éxito de la Sesión
+## 📊 AFTER CLASS
 
-Al terminar, evalúa:
+### Immediately (5 min)
+
+- [ ] Stop recording
+- [ ] Save question chat
+- [ ] Note feedback received live
+- [ ] Thank attendees
+
+### Same Day (30 min)
+
+- [ ] Upload recording (YouTube/Drive)
+- [ ] Send [POST_CLASS_FOLLOWUP.md](POST_CLASS_FOLLOWUP.md)
+- [ ] Share link to materials
+- [ ] Post Google Form for feedback
+
+### Next 3 Days
+
+- [ ] Answer questions on Slack
+- [ ] Consolidate survey feedback
+- [ ] Update materials based on feedback
+- [ ] Prepare office hours (if offered)
+
+### 1 Week Later
+
+- [ ] Send homework reminder
+- [ ] Review who completed exercises
+- [ ] Share best practices discovered by team
+- [ ] Plan advanced session (if there's interest)
+
+### 1 Month Later
+
+- [ ] Request impact metrics
+- [ ] Team success stories
+- [ ] Identify power users for future trainings
+- [ ] Document actual ROI
+
+---
+
+## 📈 Session Success Metrics
+
+After finishing, evaluate:
 
 **Engagement:**
-- [ ] 80%+ de asistentes con cámara encendida (si aplicable)
-- [ ] 5+ preguntas de calidad durante la sesión
-- [ ] Ningún asistente abandonó temprano
-- [ ] Chat activo con comentarios/reacciones
+- [ ] 80%+ attendees with camera on (if applicable)
+- [ ] 5+ quality questions during session
+- [ ] No attendees left early
+- [ ] Active chat with comments/reactions
 
-**Técnico:**
-- [ ] Todos los demos funcionaron (o se manejaron contingencias)
-- [ ] Timing: ±5 min del planeado
-- [ ] Audio/video sin problemas técnicos mayores
-- [ ] Grabación exitosa
+**Technical:**
+- [ ] All demos worked (or contingencies handled)
+- [ ] Timing: ±5 min from planned
+- [ ] Audio/video without major technical issues
+- [ ] Successful recording
 
 **Follow-up:**
-- [ ] Encuesta de feedback: 70%+ de respuestas
-- [ ] Rating promedio: ≥4/5
-- [ ] 50%+ completan tarea de la semana
-- [ ] 3+ casos de uso compartidos en Slack
+- [ ] Feedback survey: 70%+ responses
+- [ ] Average rating: ≥4/5
+- [ ] 50%+ complete week's homework
+- [ ] 3+ use cases shared on Slack
 
 ---
 
-## 💡 Tips de Presentación
+## 💡 Presentation Tips
 
-**Durante demos:**
-- 🗣️ Narrar en voz alta QUÉ estás haciendo
-- 👁️ Pausar cuando Claude usa herramientas (explicar tool)
-- 📊 Resaltar números de línea en resultados
-- ⏸️ Pausa después de cada resultado para asimilación
-- ❓ "¿Alguna pregunta hasta aquí?" cada 10 min
+**During demos:**
+- 🗣️ Narrate out loud WHAT you're doing
+- 👁️ Pause when Claude uses tools (explain tool)
+- 📊 Highlight line numbers in results
+- ⏸️ Pause after each result for assimilation
+- ❓ "Any questions so far?" every 10 min
 
-**Manejo de energía:**
-- ☕ Tener agua/café visible
-- 💪 Pararte de vez en cuando (más energía)
-- 😊 Sonreír (se escucha en la voz)
-- 🎭 Variar tono para mantener atención
-- 🎉 Celebrar cuando algo funciona bien
+**Energy management:**
+- ☕ Have water/coffee visible
+- 💪 Stand up occasionally (more energy)
+- 😊 Smile (it's heard in voice)
+- 🎭 Vary tone to maintain attention
+- 🎉 Celebrate when something works well
 
-**Lenguaje corporal (si cámara on):**
-- 👀 Ver directamente a la cámara
-- 👐 Usar manos para enfatizar puntos
-- 😌 Respirar profundo antes de empezar
-- 🙌 Asentir cuando asistentes hablan
-
----
-
-## 🎬 Frases Clave para Usar
-
-**Aperturas:**
-- "Perfecto, vamos a ver algo interesante..."
-- "Este es mi demo favorito porque..."
-- "Noten cómo Claude..."
-- "Esto me ahorra X horas cada semana..."
-
-**Transiciones:**
-- "Pasemos a algo más avanzado..."
-- "Ahora, la parte más útil..."
-- "Momento de preguntas antes de continuar..."
-- "¿Todos me siguen hasta aquí? ✋"
-
-**Cuando algo falla:**
-- "Interesante, la API está lenta hoy..."
-- "No hay problema, tengo un backup..."
-- "Aprovechemos esto para explicar..."
-- "Esto es real, no todo siempre funciona perfecto..."
-
-**Cierres:**
-- "El punto clave aquí es..."
-- "Recuerden que..."
-- "Lo más importante de esta sección..."
-- "¿Preguntas sobre esto?"
+**Body language (if camera on):**
+- 👀 Look directly at camera
+- 👐 Use hands to emphasize points
+- 😌 Deep breath before starting
+- 🙌 Nod when attendees speak
 
 ---
 
-## ✅ Checklist Final - 5 Min Antes
+## 🎬 Key Phrases to Use
 
-**Respira profundo 3 veces** 🧘
+**Openings:**
+- "Perfect, let's see something interesting..."
+- "This is my favorite demo because..."
+- "Notice how Claude..."
+- "This saves me X hours every week..."
 
-- [ ] Agua/café al alcance
-- [ ] Teléfono en modo avión
+**Transitions:**
+- "Let's move to something more advanced..."
+- "Now, the most useful part..."
+- "Time for questions before continuing..."
+- "Everyone following so far? ✋"
+
+**When something fails:**
+- "Interesting, the API is slow today..."
+- "No problem, I have a backup..."
+- "Let's take advantage of this to explain..."
+- "This is real, not everything always works perfectly..."
+
+**Closings:**
+- "The key point here is..."
+- "Remember that..."
+- "The most important thing in this section..."
+- "Questions about this?"
+
+---
+
+## ✅ Final Checklist - 5 Min Before
+
+**Take 3 deep breaths** 🧘
+
+- [ ] Water/coffee within reach
+- [ ] Phone in airplane mode
 - [ ] Recording ON
 - [ ] Screen sharing ON
-- [ ] Audio confirmado
+- [ ] Audio confirmed
 - [ ] [LIVE_DEMO_SCRIPT.md](LIVE_DEMO_SCRIPT.md) visible
-- [ ] Timer/reloj visible
-- [ ] Energía alta
-- [ ] Sonrisa
+- [ ] Timer/clock visible
+- [ ] High energy
+- [ ] Smile
 
 ---
 
-## 🎯 Recuerda
+## 🎯 Remember
 
-✨ **Eres el experto.** Has usado Claude Code en proyectos reales.
+✨ **You are the expert.** You've used Claude Code on real projects.
 
-✨ **Es OK no saber todo.** Admítelo y sigue adelante.
+✨ **It's OK not to know everything.** Admit it and move forward.
 
-✨ **La práctica importa más que perfección.** Tus demos reales > teoría.
+✨ **Practice matters more than perfection.** Your real demos > theory.
 
-✨ **La audiencia quiere aprender.** Están de tu lado.
+✨ **The audience wants to learn.** They're on your side.
 
-✨ **Diviértete.** Tu entusiasmo es contagioso.
+✨ **Have fun.** Your enthusiasm is contagious.
 
 ---
 
-## 🚀 ¡VAMOS!
+## 🚀 LET'S GO!
 
-**Tienes esto. Vas a dar una master class increíble.** 🎓
+**You've got this. You're going to give an incredible master class.** 🎓
 
-**Última verificación:** ¿Recording ON? ✅
+**Last check:** Recording ON? ✅
 
-**¡Empieza cuando estés listo!** 🎬
+**Start when ready!** 🎬

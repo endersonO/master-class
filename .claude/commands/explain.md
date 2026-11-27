@@ -4,11 +4,11 @@ model: claude-3-5-sonnet-20241022
 
 # Explain Code (Teaching Mode)
 
-Explica el código seleccionado como si enseñaras a un junior developer:
+Explain the selected code as if teaching a junior developer:
 
-1. **¿Qué hace?** - Resumen en 1-2 líneas
-2. **¿Cómo funciona?** - Step-by-step del flujo
-3. **¿Por qué así?** - Decisiones de diseño
-4. **Gotchas** - Cosas no obvias o tricky
+1. **What does it do?** - Summary in 1-2 lines
+2. **How does it work?** - Step-by-step flow
+3. **Why this way?** - Design decisions
+4. **Gotchas** - Non-obvious or tricky things
 
-Usa analogías cuando ayuden. Asume conocimiento de programación básico pero no del dominio específico.
+Use analogies when helpful. Assume basic programming knowledge but not domain-specific.

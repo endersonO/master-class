@@ -1,167 +1,167 @@
-# Script de Demos en Vivo - Master Class Claude Code
+# Live Demo Script - Claude Code Master Class
 
-Este documento contiene el script exacto para cada demo en vivo, con prompts copy-paste listos.
+This document contains the exact script for each live demo, with ready-to-use copy-paste prompts.
 
 ---
 
-## 🎬 DEMO 1: Exploración de Código (5 min)
+## 🎬 DEMO 1: Code Exploration (5 min)
 
 ### Setup
-- Abrir proyecto AICFL en VSCode
-- Panel de Claude visible
-- Archivo `cluster_manager.py` en el workspace
+- Open AICFL project in VSCode
+- Claude panel visible
+- File `cluster_manager.py` in workspace
 
 ### Script
 
-**Narración:**
-> "Vamos a ver cómo Claude entiende código complejo sin que yo le explique nada."
+**Narration:**
+> "Let's see how Claude understands complex code without me explaining anything."
 
 **Prompt (copy-paste):**
 ```
-Analiza el archivo server/core/cluster_manager.py y dame:
+Analyze the file server/core/cluster_manager.py and tell me:
 
-1. ¿Qué hace esta clase en términos generales?
-2. ¿Cuáles son los 3 métodos más importantes?
-3. ¿Qué patrón de persistencia usa? (describe cómo guarda/carga datos)
+1. What does this class do in general terms?
+2. What are the 3 most important methods?
+3. What persistence pattern does it use? (describe how it saves/loads data)
 
-Sé conciso, máximo 5 bullet points por pregunta.
+Be concise, maximum 5 bullet points per question.
 ```
 
-**Resultado esperado:**
-- Claude usa `Read` tool para leer el archivo
-- Identifica que es un gestor de clusters para federated learning
-- Menciona: `delete_phase()`, `_execute_deletion()`, `find_in()`
-- Describe "FEDn v1.0 pattern" con Redis storage
+**Expected result:**
+- Claude uses `Read` tool to read the file
+- Identifies that it's a cluster manager for federated learning
+- Mentions: `delete_phase()`, `_execute_deletion()`, `find_in()`
+- Describes "FEDn v1.0 pattern" with Redis storage
 
-**Punto clave a resaltar:**
-> "Noten que Claude no solo leyó el código, sino que entendió el CONTEXTO: federated learning, patrones distribuidos, persistencia. Esto es porque tiene acceso a TODO el proyecto, no solo a un archivo aislado."
+**Key point to highlight:**
+> "Notice that Claude didn't just read the code, but understood the CONTEXT: federated learning, distributed patterns, persistence. This is because it has access to the ENTIRE project, not just an isolated file."
 
 ---
 
-## 🎬 DEMO 2: Code Review Automático (5 min)
+## 🎬 DEMO 2: Automatic Code Review (5 min)
 
 ### Setup
-- Seleccionar método `_execute_deletion()` (líneas ~230-300)
-- Tener custom command `/review` configurado
+- Select method `_execute_deletion()` (lines ~230-300)
+- Have custom command `/review` configured
 
 ### Script
 
-**Narración:**
-> "Ahora vamos a pedirle que haga un code review. Yo selecciono el código y uso un comando personalizado."
+**Narration:**
+> "Now let's ask it to do a code review. I select the code and use a custom command."
 
-**Acción:**
-1. Seleccionar líneas 230-300 en `cluster_manager.py`
-2. Escribir en Claude panel: `/review`
+**Action:**
+1. Select lines 230-300 in `cluster_manager.py`
+2. Type in Claude panel: `/review`
 
-**Resultado esperado:**
+**Expected result:**
 ```
 🔴 CRITICAL:
-- Race condition posible en línea 267-275: múltiples combiners
-  pueden leer messages simultáneamente sin lock
+- Possible race condition at line 267-275: multiple combiners
+  can read messages simultaneously without lock
 
 🟡 MEDIUM:
-- N+1 queries: Línea 250-260 lee cluster_data individualmente
-  en un loop. Considera batch fetch.
-- Función muy larga (70+ líneas): dificulta testing y debugging
+- N+1 queries: Line 250-260 reads cluster_data individually
+  in a loop. Consider batch fetch.
+- Very long function (70+ lines): makes testing and debugging difficult
 
 🟢 NICE TO HAVE:
-- Type hints faltantes para cluster_manager dict (línea 245)
-- Logging insuficiente en caso de fallo parcial
+- Missing type hints for cluster_manager dict (line 245)
+- Insufficient logging in case of partial failure
 ```
 
-**Punto clave a resaltar:**
-> "Esto me tomó 10 segundos. Un code review manual tomaría 20-30 minutos. Y Claude detectó un race condition real que yo no había visto."
+**Key point to highlight:**
+> "This took me 10 seconds. A manual code review would take 20-30 minutes. And Claude detected a real race condition that I hadn't seen."
 
 ---
 
-## 🎬 DEMO 3: Debugging Interactivo (7 min)
+## 🎬 DEMO 3: Interactive Debugging (7 min)
 
 ### Setup
-- Tener preparado un "bug" ficticio (o real del proyecto)
-- Comando `/debug` configurado
+- Have a fictional "bug" ready (or real one from the project)
+- `/debug` command configured
 
 ### Script
 
-**Narración:**
-> "Simulemos un bug real que tuve en este proyecto."
+**Narration:**
+> "Let's simulate a real bug I had in this project."
 
 **Prompt (copy-paste):**
 ```
 /debug
 
-Tengo un problema donde algunos clusters aparecen como eliminados
-en la lista global (cluster_manager.clusters) pero TODAVÍA aparecen
-en la lista de un combiner específico (combiner.clusters).
+I have a problem where some clusters appear as deleted
+in the global list (cluster_manager.clusters) but STILL appear
+in a specific combiner's list (combiner.clusters).
 
-Esto causa que los clients intenten conectarse a clusters inexistentes.
+This causes clients to try connecting to non-existent clusters.
 
-Investiga:
-1. ¿Por qué está pasando?
-2. ¿En qué parte del código se desincroniza?
-3. ¿Cómo arreglarlo?
+Investigate:
+1. Why is this happening?
+2. Where in the code does it desynchronize?
+3. How to fix it?
 ```
 
-**Resultado esperado:**
-Claude debería:
-1. Leer `_execute_deletion()` y encontrar líneas 330-340
-2. Identificar que se actualiza global cluster list PERO
-3. Los per-combiner cluster lists se actualizan después (timing issue)
-4. Proponer: actualizar ambos atómicamente o agregar verificación
+**Expected result:**
+Claude should:
+1. Read `_execute_deletion()` and find lines 330-340
+2. Identify that global cluster list is updated BUT
+3. Per-combiner cluster lists are updated later (timing issue)
+4. Propose: update both atomically or add verification
 
-**Narración durante la demo:**
-> "Observen cómo Claude:
-> 1. Primero LEE el código relevante (tool Read)
-> 2. Luego BUSCA patrones (tool Grep)
-> 3. ANALIZA el flujo de datos
-> 4. PROPONE solución específica con números de línea
+**Narration during demo:**
+> "Watch how Claude:
+> 1. First READS the relevant code (Read tool)
+> 2. Then SEARCHES for patterns (Grep tool)
+> 3. ANALYZES the data flow
+> 4. PROPOSES specific solution with line numbers
 >
-> Es como pair programming con alguien que conoce TODO tu codebase."
+> It's like pair programming with someone who knows your ENTIRE codebase."
 
 ---
 
-## 🎬 DEMO 4: Edición Colaborativa (5 min)
+## 🎬 DEMO 4: Collaborative Editing (5 min)
 
 ### Setup
-- Método `find_in()` visible
-- Tener git clean (sin cambios pendientes)
+- Method `find_in()` visible
+- Have git clean (no pending changes)
 
 ### Script
 
-**Narración:**
-> "Ahora voy a hacer una modificación real al código."
+**Narration:**
+> "Now I'm going to make a real modification to the code."
 
 **Prompt (copy-paste):**
 ```
-En el método find_in() de cluster_manager.py:
+In the find_in() method of cluster_manager.py:
 
-El comentario en línea 106 dice "Select clients with loss <= cluster boundary"
-pero no explica QUÉ PASA si ningún client cumple el threshold.
+The comment on line 106 says "Select clients with loss <= cluster boundary"
+but doesn't explain WHAT HAPPENS if no client meets the threshold.
 
-Mejora ese comentario explicando el fallback behavior (líneas 109-111).
-Mantén el estilo de comentarios del archivo.
+Improve that comment explaining the fallback behavior (lines 109-111).
+Keep the file's comment style.
 ```
 
-**Resultado esperado:**
+**Expected result:**
 ```python
 # Original:
 # Select clients with loss <= cluster boundary
 selected_clients = [client["id"] for client in client_objs if client["loss"] <= cb]
 
-# Modificado por Claude:
+# Modified by Claude:
 # Select clients with loss <= cluster boundary (CB).
 # If no clients meet the threshold, fall back to selecting
 # the best s clients with lowest loss to maintain minimum cluster size.
 selected_clients = [client["id"] for client in client_objs if client["loss"] <= cb]
 ```
 
-**Narración después:**
-> "Noten que Claude:
-> - Usó `Read` tool primero (SIEMPRE lee antes de escribir)
-> - Usó `Edit` tool, no reescribió todo el archivo
-> - Respetó la indentación exacta
-> - Mantuvo el estilo de comentarios existente (conciso pero claro)"
+**Narration after:**
+> "Notice that Claude:
+> - Used `Read` tool first (ALWAYS reads before writing)
+> - Used `Edit` tool, didn't rewrite the entire file
+> - Respected exact indentation
+> - Maintained existing comment style (concise but clear)"
 
-**Mostrar git diff:**
+**Show git diff:**
 ```bash
 git diff server/core/cluster_manager.py
 ```
@@ -171,32 +171,32 @@ git diff server/core/cluster_manager.py
 ## 🎬 DEMO 5: Git Integration (5 min)
 
 ### Setup
-- Tener cambio del Demo 4 sin commitear
-- Git configurado correctamente
+- Have change from Demo 4 uncommitted
+- Git properly configured
 
 ### Script
 
-**Narración:**
-> "Ahora voy a pedirle que haga un commit de este cambio."
+**Narration:**
+> "Now I'm going to ask it to make a commit of this change."
 
 **Prompt (copy-paste):**
 ```
-Crea un commit de este cambio.
+Create a commit of this change.
 
-Analiza el git diff y escribe un commit message que explique
-QUÉ cambió y POR QUÉ es importante.
+Analyze the git diff and write a commit message that explains
+WHAT changed and WHY it's important.
 
-Sigue el estilo de commits anteriores (puedes ver git log).
+Follow the style of previous commits (you can see git log).
 ```
 
-**Observar en pantalla:**
-Claude ejecutará:
-1. `git status` → ve el archivo modificado
-2. `git diff` → analiza el cambio exacto
-3. `git log -5 --oneline` → ve estilo de commits previos
+**Observe on screen:**
+Claude will execute:
+1. `git status` → sees the modified file
+2. `git diff` → analyzes the exact change
+3. `git log -5 --oneline` → sees previous commit style
 4. `git commit -m "..."`
 
-**Resultado esperado:**
+**Expected result:**
 ```bash
 Improve documentation for cluster client selection fallback
 
@@ -207,64 +207,64 @@ minimum cluster size (s) is maintained during client selection.
 Co-Authored-By: Claude Sonnet 4.5 <noreply@anthropic.com>
 ```
 
-**Punto clave a resaltar:**
-> "El commit message no solo describe QUÉ cambió (mejorar comentario)
-> sino POR QUÉ importa (prevenir confusión, explicar comportamiento).
-> Claude entendió el contexto del proyecto solo leyendo el código."
+**Key point to highlight:**
+> "The commit message not only describes WHAT changed (improve comment)
+> but WHY it matters (prevent confusion, explain behavior).
+> Claude understood the project context just by reading the code."
 
 ---
 
 ## 🎬 DEMO 6: Custom Commands (5 min)
 
 ### Setup
-- Tener custom commands configurados
-- Mostrar `.claude/commands/` en explorador
+- Have custom commands configured
+- Show `.claude/commands/` in explorer
 
 ### Script
 
-**Narración:**
-> "Los custom commands son como tener asistentes especializados.
-> Voy a mostrar 3 que uso constantemente."
+**Narration:**
+> "Custom commands are like having specialized assistants.
+> I'll show 3 that I use constantly."
 
 ### 6A: /explain (Teaching Mode)
 
-**Acción:**
-- Seleccionar método `delete_phase()` completo
-- Escribir: `/explain`
+**Action:**
+- Select complete `delete_phase()` method
+- Type: `/explain`
 
-**Resultado esperado:**
-Claude explica en modo "teaching":
+**Expected result:**
+Claude explains in "teaching" mode:
 ```
-## ¿Qué hace?
-Ejecuta la fase de eliminación de clusters en el algoritmo AICFL.
+## What does it do?
+Executes the cluster deletion phase in the AICFL algorithm.
 
-## ¿Cómo funciona?
-1. Itera sobre todos los clusters del combiner actual
-2. Para cada cluster, verifica si tiene menos de `s` clientes
-3. Incrementa un "deletion factor" (DF) si está bajo threshold
-4. Si DF >= th_del, marca el cluster para eliminación
-5. Coordina con prime combiner para ejecutar la eliminación global
+## How does it work?
+1. Iterates over all clusters in current combiner
+2. For each cluster, checks if it has less than `s` clients
+3. Increments a "deletion factor" (DF) if under threshold
+4. If DF >= th_del, marks cluster for deletion
+5. Coordinates with prime combiner to execute global deletion
 
-## ¿Por qué así?
-- Threshold-based deletion evita eliminar clusters temporalmente pequeños
-- Coordinación centralizada previene race conditions
-- DF incremental da tiempo a clusters para recuperarse
+## Why this way?
+- Threshold-based deletion avoids deleting temporarily small clusters
+- Centralized coordination prevents race conditions
+- Incremental DF gives clusters time to recover
 
 ## Gotchas
-- Empty clusters (0 clients) NO se eliminan inmediatamente (ver línea 160)
-- La eliminación es un proceso de 2 fases: propuesta + ejecución
+- Empty clusters (0 clients) are NOT deleted immediately (see line 160)
+- Deletion is a 2-phase process: proposal + execution
 ```
 
-**Narración:**
-> "Esto es perfecto para onboarding de nuevos devs, o para documentación interna."
+**Narration:**
+> "This is perfect for onboarding new devs, or for internal documentation."
 
 ### 6B: /test (Test Generation)
 
-**Acción:**
-- Seleccionar método `find_in()`
-- Escribir: `/test`
+**Action:**
+- Select `find_in()` method
+- Type: `/test`
 
-**Resultado esperado:**
+**Expected result:**
 ```python
 import pytest
 from unittest.mock import Mock, MagicMock
@@ -318,116 +318,116 @@ class TestClusterManager:
         assert "client1" in result  # Second lowest
 ```
 
-**Narración:**
-> "En 10 segundos generó tests con:
+**Narration:**
+> "In 10 seconds it generated tests with:
 > - Arrange-Act-Assert pattern
-> - Mocking apropiado
-> - Casos edge incluidos (fallback behavior)
-> - Nombres descriptivos
+> - Appropriate mocking
+> - Edge cases included (fallback behavior)
+> - Descriptive names
 >
-> Esto me ahorra 30-45 minutos de escribir tests manualmente."
+> This saves me 30-45 minutes of writing tests manually."
 
 ### 6C: Model Switching (/haiku, /sonnet, /opus)
 
-**Acción:**
-Mostrar diferencia de respuesta entre modelos para la misma tarea.
+**Action:**
+Show response difference between models for the same task.
 
-**Prompt 1 (con Haiku):**
+**Prompt 1 (with Haiku):**
 ```
 /haiku
-Resume en 1 párrafo qué hace la clase ClusterManager
+Summarize in 1 paragraph what the ClusterManager class does
 ```
 
-**Resultado esperado (rápido, conciso):**
+**Expected result (fast, concise):**
 ```
-ClusterManager gestiona clusters y asignaciones de clients en AICFL.
-Implementa lógica de delete_phase con thresholds, coordina entre
-combiners, y persiste estado en Redis vía adapter.
+ClusterManager manages clusters and client assignments in AICFL.
+Implements delete_phase logic with thresholds, coordinates between
+combiners, and persists state in Redis via adapter.
 ```
 
-**Prompt 2 (con Opus):**
+**Prompt 2 (with Opus):**
 ```
 /opus
-¿Qué patrones de diseño usa ClusterManager y cuáles son sus trade-offs?
+What design patterns does ClusterManager use and what are their trade-offs?
 ```
 
-**Resultado esperado (profundo, analítico):**
+**Expected result (deep, analytical):**
 ```
-ClusterManager implementa varios patrones:
+ClusterManager implements several patterns:
 
 1. **Repository Pattern** (adapter)
-   - Pro: Abstrae persistencia, facilita testing
-   - Con: Overhead de indirección, requiere sincronización
+   - Pro: Abstracts persistence, facilitates testing
+   - Con: Indirection overhead, requires synchronization
 
 2. **Coordinator Pattern** (prime combiner)
-   - Pro: Previene race conditions en operaciones distribuidas
-   - Con: Single point of failure, latencia de coordinación
+   - Pro: Prevents race conditions in distributed operations
+   - Con: Single point of failure, coordination latency
 
 3. **Threshold-based State Machine** (DF/th_del)
-   - Pro: Tolerancia a transientes, evita flapping
-   - Con: Delays en respuesta a cambios reales
+   - Pro: Tolerance to transients, avoids flapping
+   - Con: Delays in response to real changes
 
-Los trade-offs principales son consistencia vs performance...
+The main trade-offs are consistency vs performance...
 ```
 
-**Narración:**
-> "Haiku ($0.001 per 1k tokens) para respuestas rápidas.
-> Opus ($0.075 per 1k tokens) para análisis profundo.
-> Esto me ahorra 50-70% en costos de API."
+**Narration:**
+> "Haiku ($0.001 per 1k tokens) for quick answers.
+> Opus ($0.075 per 1k tokens) for deep analysis.
+> This saves me 50-70% in API costs."
 
 ---
 
 ## 🎬 DEMO 7: Plan Mode (7 min)
 
 ### Setup
-- Tener una feature compleja preparada (o usar ejemplo ficticio)
+- Have a complex feature prepared (or use fictional example)
 
 ### Script
 
-**Narración:**
-> "Para cambios complejos, uso Plan Mode. Claude explora el código,
-> diseña una solución, y me pide aprobación ANTES de escribir nada."
+**Narration:**
+> "For complex changes, I use Plan Mode. Claude explores the code,
+> designs a solution, and asks for approval BEFORE writing anything."
 
 **Prompt (copy-paste):**
 ```
-Quiero agregar un mecanismo de backup automático antes de cada
-delete_phase(), para poder restaurar clusters eliminados por error.
+I want to add an automatic backup mechanism before each
+delete_phase(), to be able to restore clusters deleted by mistake.
 
-Requisitos:
-- Backup debe incluir: cluster data, client list, model checkpoints
-- Formato: JSON con timestamp
-- Almacenamiento: mismo Redis que usa el adapter
-- Comando de restore: /restore [timestamp]
+Requirements:
+- Backup must include: cluster data, client list, model checkpoints
+- Format: JSON with timestamp
+- Storage: same Redis that the adapter uses
+- Restore command: /restore [timestamp]
 
-Usa Plan Mode para diseñar esta feature.
+Use Plan Mode to design this feature.
 ```
 
-**Resultado esperado:**
+**Expected result:**
 
-Claude debería:
-1. Entrar en Plan Mode automáticamente (o usar `EnterPlanMode` tool)
-2. Leer archivos relevantes: `cluster_manager.py`, `adapter.py`
-3. Proponer arquitectura:
+Claude should:
+1. Enter Plan Mode automatically (or use `EnterPlanMode` tool)
+2. Read relevant files: `cluster_manager.py`, `adapter.py`
+3. Propose architecture:
 
 ```markdown
 # Implementation Plan: Cluster Deletion Backup System
 
 ## 1. Analysis
-- Current state: delete_phase() es irreversible (línea 147)
+- Current state: delete_phase() is irreversible (line 147)
 - Storage: Redis via adapter (FEDn v1.0 pattern)
-- Scope: ~150 líneas de código nuevo + modificaciones
+- Scope: ~150 lines of new code + modifications
 
 ## 2. Proposed Architecture
 
 ### New Components:
-**A. BackupManager class** (nuevo archivo: `backup_manager.py`)
+**A. BackupManager class** (new file: `backup_manager.py`)
 - `create_backup()`: serialize cluster state
 - `list_backups()`: query available backups
 - `restore_backup(timestamp)`: deserialize and apply state
 
 **B. Integration points:**
-- `delete_phase()`: llamar backup ANTES de proponer deletions
-- `adapter.py`: agregar methods `save_backup()`, `get_backup()`
+- `delete_phase()`: call backup BEFORE proposing deletions
+- `adapter.py`: add methods `save_backup()`, `get_backup()`
 
 ### Data Structure:
 ```python
@@ -498,59 +498,59 @@ B) Modify the approach (specify changes)
 C) Show me alternative architectures
 ```
 
-**Narración después:**
-> "Esto es INCREÍBLE. Claude:
-> 1. Entendió mi codebase existente
-> 2. Propuso una arquitectura coherente con mis patrones
-> 3. Identificó riesgos que yo no había pensado
-> 4. Me dio una estimación de esfuerzo
-> 5. Y todo ANTES de escribir una línea de código
+**Narration after:**
+> "This is INCREDIBLE. Claude:
+> 1. Understood my existing codebase
+> 2. Proposed an architecture coherent with my patterns
+> 3. Identified risks I hadn't thought of
+> 4. Gave me an effort estimate
+> 5. And all BEFORE writing a line of code
 >
-> Si yo empezara a codear directamente, probablemente cambiaría
-> de enfoque 2-3 veces. Esto me ahorra horas de refactoring."
+> If I started coding directly, I'd probably change
+> approach 2-3 times. This saves me hours of refactoring."
 
-**Acción final:**
+**Final action:**
 ```
-Claude: ¿Proceder con el plan?
-Tú: "A) Yes, implement as proposed"
+Claude: Proceed with the plan?
+You: "A) Yes, implement as proposed"
 ```
 
-Claude empezará a implementar, archivo por archivo, consultándote en decisiones ambiguas.
+Claude will start implementing, file by file, consulting you on ambiguous decisions.
 
 ---
 
 ## 🎬 DEMO 8: .claudeignore Optimization (3 min)
 
 ### Setup
-- Tener un proyecto con muchos archivos
-- Mostrar uso de tokens ANTES y DESPUÉS
+- Have a project with many files
+- Show token usage BEFORE and AFTER
 
 ### Script
 
-**Narración:**
-> "Un error común es dejar que Claude lea TODO. Esto cuesta dinero
-> y hace búsquedas lentas. Les muestro la diferencia."
+**Narration:**
+> "A common mistake is letting Claude read EVERYTHING. This costs money
+> and makes searches slow. I'll show you the difference."
 
-**ANTES (sin .claudeignore):**
+**BEFORE (without .claudeignore):**
 
 **Prompt:**
 ```
 /memory
 ```
 
-**Resultado:**
+**Result:**
 ```
 Indexed files: 1,247
 Total size: 45 MB
 Includes:
-- __pycache__/ (327 files) ← ❌ innecesario
-- .venv/ (892 files) ← ❌ innecesario
-- data/ (18 files, 30 MB) ← ❌ innecesario
+- __pycache__/ (327 files) ← ❌ unnecessary
+- .venv/ (892 files) ← ❌ unnecessary
+- data/ (18 files, 30 MB) ← ❌ unnecessary
 - Actual source: 28 files
 ```
 
-**Acción:**
-Crear `.claudeignore`:
+**Action:**
+Create `.claudeignore`:
 ```
 __pycache__/
 *.pyc
@@ -560,74 +560,74 @@ data/
 *.log
 ```
 
-**DESPUÉS (con .claudeignore):**
+**AFTER (with .claudeignore):**
 
 **Prompt:**
 ```
 /memory
 ```
 
-**Resultado:**
+**Result:**
 ```
 Indexed files: 28
 Total size: 1.2 MB
 All relevant source code ✅
 ```
 
-**Narración:**
-> "Pasé de 45 MB a 1.2 MB. Eso es:
-> - 97% menos tokens
-> - Búsquedas 10x más rápidas
-> - ~$15-20/mes de ahorro
+**Narration:**
+> "I went from 45 MB to 1.2 MB. That's:
+> - 97% fewer tokens
+> - 10x faster searches
+> - ~$15-20/month savings
 >
-> Configurar .claudeignore lleva 2 minutos. Es la mejor
-> optimización de costo/beneficio que puedes hacer."
+> Configuring .claudeignore takes 2 minutes. It's the best
+> cost/benefit optimization you can do."
 
 ---
 
 ## 🎬 DEMO 9: Error Recovery (3 min)
 
 ### Setup
-- Preparar prompt que causará error intencional
+- Prepare prompt that will cause intentional error
 
 ### Script
 
-**Narración:**
-> "¿Qué pasa si Claude se equivoca? Les muestro cómo iterar."
+**Narration:**
+> "What if Claude makes a mistake? I'll show you how to iterate."
 
-**Prompt inicial (intencionalmente vago):**
+**Initial prompt (intentionally vague):**
 ```
-Mejora la performance de ClusterManager
-```
-
-**Resultado esperado (malo):**
-Claude hace cambios genéricos sin entender contexto real.
-
-**Narración:**
-> "Esto está mal. Claude no sabe QUÉ optimizar. Voy a iterarlo."
-
-**Prompt 2 (específico):**
-```
-Espera, deshacer esos cambios.
-
-Lo que realmente necesito es optimizar el N+1 query problem
-en _execute_deletion() líneas 250-260.
-
-En lugar de leer cluster_data individualmente en el loop,
-batch-fetch todos los clusters de una vez.
+Improve ClusterManager performance
 ```
 
-**Resultado esperado (bueno):**
+**Expected result (bad):**
+Claude makes generic changes without understanding real context.
+
+**Narration:**
+> "This is wrong. Claude doesn't know WHAT to optimize. I'll iterate."
+
+**Prompt 2 (specific):**
+```
+Wait, undo those changes.
+
+What I really need is to optimize the N+1 query problem
+in _execute_deletion() lines 250-260.
+
+Instead of reading cluster_data individually in the loop,
+batch-fetch all clusters at once.
+```
+
+**Expected result (good):**
 ```python
-# ANTES (N+1 queries):
+# BEFORE (N+1 queries):
 for cluster_id in all_clusters:
     cluster_data = self.adapter.get_attr_value(
         self.adapter.prime_combiner,
         f"cluster_manager_{cluster_id}"
     )
-    # procesar...
+    # process...
 
-# DESPUÉS (1 query):
+# AFTER (1 query):
 cluster_ids_keys = [f"cluster_manager_{cid}" for cid in all_clusters]
 all_cluster_data = self.adapter.get_batch_attr_values(
     self.adapter.prime_combiner,
@@ -637,67 +637,67 @@ clusters_by_id = dict(zip(all_clusters, all_cluster_data))
 
 for cluster_id in all_clusters:
     cluster_data = clusters_by_id[cluster_id]
-    # procesar...
+    # process...
 ```
 
-**Narración:**
-> "Punto clave: La iteración es NORMAL. No esperen perfección
-> en el primer prompt. Claude es una herramienta colaborativa,
-> no mágica. Ustedes siguen siendo los expertos de su dominio."
+**Narration:**
+> "Key point: Iteration is NORMAL. Don't expect perfection
+> on the first prompt. Claude is a collaborative tool,
+> not magic. You're still the domain experts."
 
 ---
 
-## 🎯 TIPS PARA EJECUTAR DEMOS
+## 🎯 TIPS FOR RUNNING DEMOS
 
-### Antes de cada demo:
-1. ✅ Tener el archivo/código ya abierto
-2. ✅ Prompt pre-escrito en notas (copy-paste rápido)
-3. ✅ Limpiar historial con `/clear` si cambia contexto
-4. ✅ Zoom al panel de Claude (debe ser legible)
+### Before each demo:
+1. ✅ Have the file/code already open
+2. ✅ Pre-written prompt in notes (fast copy-paste)
+3. ✅ Clear history with `/clear` if context changes
+4. ✅ Zoom to Claude panel (must be readable)
 
-### Durante demos:
-1. 🗣️ Narrar QUÉ estás haciendo MIENTRAS lo haces
-2. 👁️ Pausa cuando Claude use tools (explica qué tool es)
-3. 📊 Resalta números de línea cuando Claude los mencione
-4. ⏸️ Pausa después de cada resultado para preguntas
+### During demos:
+1. 🗣️ Narrate WHAT you're doing WHILE doing it
+2. 👁️ Pause when Claude uses tools (explain what tool it is)
+3. 📊 Highlight line numbers when Claude mentions them
+4. ⏸️ Pause after each result for questions
 
-### Si algo falla:
-1. 🆘 Tener backup demo preparado (screenshot del resultado)
-2. 🔄 Explicar que API puede ser lenta a veces
-3. 💬 Usar el tiempo para explicar conceptos
-4. 📹 Recordar que hay grabación para revisar después
+### If something fails:
+1. 🆘 Have backup demo ready (screenshot of result)
+2. 🔄 Explain that API can be slow sometimes
+3. 💬 Use the time to explain concepts
+4. 📹 Remind there's a recording to review later
 
 ### Timing:
-- ⏱️ Cada demo debe ser 3-7 minutos MAX
-- ⏱️ Dejar buffer de 2-3 min entre demos para Q&A
-- ⏱️ Si vas retrasado, skip Demo 8 o 9 (menos críticos)
+- ⏱️ Each demo should be 3-7 minutes MAX
+- ⏱️ Leave 2-3 min buffer between demos for Q&A
+- ⏱️ If running late, skip Demo 8 or 9 (less critical)
 
 ---
 
-## 📋 CHECKLIST PRE-DEMOS
+## 📋 PRE-DEMO CHECKLIST
 
-**15 minutos antes:**
-- [ ] Claude Code abierto y funcionando
-- [ ] Proyecto AICFL cargado
-- [ ] Historial limpio (`/clear`)
-- [ ] Custom commands configurados y probados
-- [ ] .claudeignore configurado
-- [ ] Git clean (no uncommitted changes) para Demo 5
-- [ ] Conexión a Internet estable
-- [ ] API key con créditos suficientes ($5 mínimo)
-- [ ] Screen sharing configurado
-- [ ] Zoom al panel de Claude (legible)
+**15 minutes before:**
+- [ ] Claude Code open and working
+- [ ] AICFL project loaded
+- [ ] History clean (`/clear`)
+- [ ] Custom commands configured and tested
+- [ ] .claudeignore configured
+- [ ] Git clean (no uncommitted changes) for Demo 5
+- [ ] Stable Internet connection
+- [ ] API key with sufficient credits ($5 minimum)
+- [ ] Screen sharing configured
+- [ ] Zoom to Claude panel (readable)
 - [ ] Terminal visible
-- [ ] Notificaciones silenciadas
-- [ ] Este script abierto en pantalla secundaria
+- [ ] Notifications muted
+- [ ] This script open on secondary screen
 
-**Prompts copy-paste listos en:**
-- [ ] Demo 1: Exploración
+**Copy-paste prompts ready for:**
+- [ ] Demo 1: Exploration
 - [ ] Demo 3: Debugging
-- [ ] Demo 4: Edición
+- [ ] Demo 4: Editing
 - [ ] Demo 5: Git
 - [ ] Demo 7: Plan Mode
 
 ---
 
-**¡Éxito con tus demos! 🎬**
+**Success with your demos! 🎬**

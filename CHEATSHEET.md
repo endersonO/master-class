@@ -1,131 +1,131 @@
 # Claude Code - Cheat Sheet 📋
 
-## 🚀 Instalación Rápida
+## 🚀 Quick Installation
 
 ```bash
-# 1. Instalar extensión en VSCode
-# Buscar: "Claude Code" en Extensions (Cmd+Shift+X)
+# 1. Install extension in VSCode
+# Search: "Claude Code" in Extensions (Cmd+Shift+X)
 
-# 2. Configurar API key
+# 2. Configure API key
 # Cmd+Shift+P → "Claude: Set API Key"
 
-# 3. Abrir Claude panel
+# 3. Open Claude panel
 # Cmd+Shift+P → "Claude: Open"
-# O click en ícono de Claude en Activity Bar
+# Or click Claude icon in Activity Bar
 ```
 
 ---
 
-## ⌨️ Comandos Básicos
+## ⌨️ Basic Commands
 
-| Comando | Función | Cuándo usar |
+| Command | Function | When to use |
 |---------|---------|-------------|
-| `/help` | Ver ayuda completa | Cuando estás perdido |
-| `/model` | Cambiar modelo (opus/sonnet/haiku) | Ajustar costo/calidad |
-| `/clear` | Limpiar conversación | Cambio de contexto/tema |
-| `/memory` | Ver qué sabe del proyecto | Debugging, verificar indexación |
+| `/help` | See complete help | When you're lost |
+| `/model` | Switch model (opus/sonnet/haiku) | Adjust cost/quality |
+| `/clear` | Clear conversation | Context/topic change |
+| `/memory` | See what it knows about the project | Debugging, verify indexing |
 
 ---
 
-## 🧠 Selección de Modelo
+## 🧠 Model Selection
 
-### Opus 4.5 💰💰💰 (Más caro, más potente)
-**Cuándo:**
-- Arquitectura compleja
-- Algoritmos nuevos
-- Debugging muy difícil
-- "No sé ni por dónde empezar"
+### Opus 4.5 💰💰💰 (More expensive, more powerful)
+**When:**
+- Complex architecture
+- New algorithms
+- Very difficult debugging
+- "I don't even know where to start"
 
-**Ejemplo:**
+**Example:**
 ```
 /opus
-Diseña un sistema de consensus distribuido para AICFL
-que maneje particiones de red y conflictos de estado
+Design a distributed consensus system for AICFL
+that handles network partitions and state conflicts
 ```
 
-### Sonnet 3.5 💰 (Balanceado - DEFAULT)
-**Cuándo:**
-- Trabajo día a día
-- Refactorings moderados
+### Sonnet 3.5 💰 (Balanced - DEFAULT)
+**When:**
+- Day-to-day work
+- Moderate refactorings
 - Code reviews
-- Features estándar
+- Standard features
 
-**Ejemplo:**
+**Example:**
 ```
 /sonnet
-Refactoriza el método _execute_deletion para mejor legibilidad
-y separa la lógica de collection de la de actualización
+Refactor the _execute_deletion method for better readability
+and separate collection logic from update logic
 ```
 
-### Haiku ⚡ (Rápido y barato)
-**Cuándo:**
-- Documentación
-- Tests simples
-- Cambios repetitivos
-- Formateo
+### Haiku ⚡ (Fast and cheap)
+**When:**
+- Documentation
+- Simple tests
+- Repetitive changes
+- Formatting
 
-**Ejemplo:**
+**Example:**
 ```
 /haiku
-Genera docstrings estilo Google para todos los métodos
-de la clase ClusterManager
+Generate Google-style docstrings for all methods
+in the ClusterManager class
 ```
 
 ---
 
-## 📝 Plantillas de Prompts
+## 📝 Prompt Templates
 
-### Para Lectura/Exploración
+### For Reading/Exploration
 ```
-Lee [archivo.py] y explícame:
-1. Qué hace en términos generales
-2. Cuáles son las 3 funciones más importantes
-3. Qué dependencias externas usa
-```
-
-### Para Edición
-```
-En [archivo.py], modifica el método [nombre_método] para:
-- [objetivo específico]
-Mantén el estilo existente y respeta los type hints.
+Read [file.py] and explain to me:
+1. What it does in general terms
+2. What are the 3 most important functions
+3. What external dependencies it uses
 ```
 
-### Para Debugging
+### For Editing
 ```
-Tengo este error: [paste del stack trace]
-
-El contexto es: [breve descripción]
-
-Lee [archivos relevantes] e investiga:
-1. Causa raíz
-2. Por qué está pasando
-3. Cómo arreglarlo sin romper otras cosas
+In [file.py], modify the [method_name] method to:
+- [specific goal]
+Keep the existing style and respect type hints.
 ```
 
-### Para Code Review
+### For Debugging
 ```
-Revisa [archivo o selección] buscando:
-1. Bugs potenciales
-2. Problemas de performance
-3. Issues de seguridad
-4. Mejoras de legibilidad
+I have this error: [paste stack trace]
 
-Prioriza por impacto. Dame ejemplos concretos.
+The context is: [brief description]
+
+Read [relevant files] and investigate:
+1. Root cause
+2. Why is it happening
+3. How to fix it without breaking other things
 ```
 
-### Para Git
+### For Code Review
 ```
-Analiza los cambios actuales (git diff) y crea un commit
-con un mensaje que explique QUÉ cambió y POR QUÉ.
-Sigue el estilo de commits anteriores (git log).
+Review [file or selection] looking for:
+1. Potential bugs
+2. Performance issues
+3. Security issues
+4. Readability improvements
+
+Prioritize by impact. Give me concrete examples.
+```
+
+### For Git
+```
+Analyze the current changes (git diff) and create a commit
+with a message that explains WHAT changed and WHY.
+Follow the style of previous commits (git log).
 ```
 
 ---
 
 ## 🛠️ Custom Commands
 
-### Estructura de Archivo
-**Ubicación:** `.claude/commands/[nombre].md`
+### File Structure
+**Location:** `.claude/commands/[name].md`
 
 **Template:**
 ```markdown
@@ -133,19 +133,19 @@ Sigue el estilo de commits anteriores (git log).
 model: claude-sonnet-4-5-20250929
 ---
 
-# Título del Comando
+# Command Title
 
-Descripción de qué hace este comando.
+Description of what this command does.
 
-Instrucciones específicas para Claude:
-1. Paso 1
-2. Paso 2
+Specific instructions for Claude:
+1. Step 1
+2. Step 2
 3. ...
 
-Formato de output esperado o estilo a seguir.
+Expected output format or style to follow.
 ```
 
-### Ejemplo: /review
+### Example: /review
 ```markdown
 ---
 model: claude-sonnet-4-5-20250929
@@ -153,17 +153,17 @@ model: claude-sonnet-4-5-20250929
 
 # Code Review Command
 
-Analiza el código seleccionado enfocándote en:
+Analyze the selected code focusing on:
 1. **Correctness**: Bugs, edge cases
-2. **Security**: Vulnerabilidades comunes
-3. **Performance**: Bottlenecks obvios
-4. **Maintainability**: Legibilidad, complejidad
+2. **Security**: Common vulnerabilities
+3. **Performance**: Obvious bottlenecks
+4. **Maintainability**: Readability, complexity
 
-Prioriza por impacto (🔴 CRITICAL, 🟡 MEDIUM, 🟢 NICE).
-No hagas cambios, solo analiza.
+Prioritize by impact (🔴 CRITICAL, 🟡 MEDIUM, 🟢 NICE).
+Don't make changes, only analyze.
 ```
 
-### Ejemplo: /test
+### Example: /test
 ```markdown
 ---
 model: claude-3-5-haiku-20241022
@@ -171,20 +171,20 @@ model: claude-3-5-haiku-20241022
 
 # Test Generator
 
-Genera tests unitarios para el código seleccionado usando:
+Generate unit tests for the selected code using:
 - pytest (Python) / Jest (JS)
-- Cobertura: casos normales + edge cases + errores
+- Coverage: normal cases + edge cases + errors
 - Pattern: Arrange-Act-Assert
-- Nombres: test_should_do_X_when_Y()
+- Names: test_should_do_X_when_Y()
 ```
 
 ---
 
 ## 🚫 .claudeignore
 
-**Ubicación:** Raíz del proyecto
+**Location:** Project root
 
-**Qué ignorar:**
+**What to ignore:**
 ```
 # Build artifacts
 __pycache__/
@@ -203,7 +203,7 @@ ENV/
 .idea/
 *.swp
 
-# Data (suelen ser grandes)
+# Data (usually large)
 *.csv
 *.json.gz
 data/
@@ -225,195 +225,195 @@ logs/
 Thumbs.db
 ```
 
-**Por qué:** Reduce costo, acelera búsquedas, mejora enfoque
+**Why:** Reduces cost, speeds up searches, improves focus
 
 ---
 
 ## 💡 Pro Tips
 
 ### 1. Context Comments
-Guía a Claude con comentarios especiales:
+Guide Claude with special comments:
 ```python
-# @claude: Esta función es crítica para el sistema,
-# ten mucho cuidado con breaking changes
+# @claude: This function is critical for the system,
+# be very careful with breaking changes
 def critical_function():
     pass
 ```
 
-### 2. Selección Inteligente
-- Selecciona código → automáticamente en contexto
-- Útil para "analiza ESTE método" sin ambigüedad
+### 2. Smart Selection
+- Select code → automatically in context
+- Useful for "analyze THIS method" without ambiguity
 
 ### 3. Shift+Enter
-- Escribe prompts multi-línea sin enviar
-- Útil para instrucciones complejas
+- Write multi-line prompts without sending
+- Useful for complex instructions
 
-### 4. Iteración
-No esperes perfección en el primer intento:
+### 4. Iteration
+Don't expect perfection on first try:
 ```
-Prompt 1: "Refactoriza esta función"
-Claude: [hace cambios]
-Prompt 2: "Bien, pero mantén los type hints originales"
-Claude: [ajusta]
-Prompt 3: "Perfecto, ahora agrega docstring"
+Prompt 1: "Refactor this function"
+Claude: [makes changes]
+Prompt 2: "Good, but keep the original type hints"
+Claude: [adjusts]
+Prompt 3: "Perfect, now add docstring"
 ```
 
-### 5. Referencias Explícitas
+### 5. Explicit References
 ```
-❌ "Arregla el bug"
-✅ "Arregla el bug en server/core/cluster_manager.py línea 245"
+❌ "Fix the bug"
+✅ "Fix the bug in server/core/cluster_manager.py line 245"
 ```
 
 ---
 
 ## 🐛 Troubleshooting
 
-### Claude modificó el archivo equivocado
-**Solución:**
-- Selecciona el código específico antes del prompt
-- O menciona path completo: `en server/core/archivo.py`
+### Claude modified the wrong file
+**Solution:**
+- Select specific code before the prompt
+- Or mention complete path: `in server/core/file.py`
 
-### Claude no encuentra mi función
-**Solución:**
+### Claude can't find my function
+**Solution:**
 ```
-/memory  # Ver qué tiene indexado
-# Si falta:
-Lee todos los archivos en [directorio] primero
-```
-
-### Indentación rota después de edit
-**Solución:**
-```
-La indentación está mal. Reescribe usando exactamente
-4 espacios para cada nivel de indentación.
+/memory  # See what is indexed
+# If missing:
+Read all files in [directory] first
 ```
 
-### Claude es muy verboso
-**Solución:**
-- Agregar a custom command: "Respuestas concisas"
-- O en prompt: "Responde en máximo 3 bullet points"
+### Broken indentation after edit
+**Solution:**
+```
+The indentation is wrong. Rewrite using exactly
+4 spaces for each indentation level.
+```
 
-### ¿Cómo deshago cambios?
-**Solución:**
-- `git checkout -- archivo.py` (si está en git)
-- `Cmd+Z` en editor (Claude no bloquea undo)
-- Pedir a Claude: "Revierte los cambios del archivo X"
+### Claude is too verbose
+**Solution:**
+- Add to custom command: "Concise responses"
+- Or in prompt: "Respond in maximum 3 bullet points"
+
+### How to undo changes?
+**Solution:**
+- `git checkout -- file.py` (if in git)
+- `Cmd+Z` in editor (Claude doesn't block undo)
+- Ask Claude: "Revert changes to file X"
 
 ---
 
-## 📊 Comparación Rápida
+## 📊 Quick Comparison
 
 ### Claude Code vs GitHub Copilot
 
-| Característica | Claude Code | GitHub Copilot |
+| Feature | Claude Code | GitHub Copilot |
 |----------------|-------------|----------------|
-| **Tipo** | AI assistant | Autocompletado AI |
-| **Uso principal** | Refactoring, arquitectura, debugging | Escribir código rápido |
-| **Contexto** | Todo el workspace | Archivo actual + algunos vecinos |
-| **Edición** | Multiarchivo | Inline |
-| **Chat** | Conversacional | Limitado |
-| **Git** | Integración completa | Limitada |
-| **Costo** | API ($20-50/mes) | $10/mes (individual) |
+| **Type** | AI assistant | AI autocompletion |
+| **Main use** | Refactoring, architecture, debugging | Write code fast |
+| **Context** | Entire workspace | Current file + some neighbors |
+| **Editing** | Multi-file | Inline |
+| **Chat** | Conversational | Limited |
+| **Git** | Complete integration | Limited |
+| **Cost** | API ($20-50/month) | $10/month (individual) |
 
-**Recomendación:** Usa ambos. Son complementarios.
-
----
-
-## ✅ Checklist de Setup
-
-**Básico:**
-- [ ] Extensión instalada
-- [ ] API key configurada
-- [ ] Panel de Claude abierto
-- [ ] Probado con prompt simple
-
-**Intermedio:**
-- [ ] Creados 3+ custom commands
-- [ ] Configurado .claudeignore
-- [ ] Entendido modelo selection
-- [ ] Hecho 1 commit con Claude
-
-**Avanzado:**
-- [ ] Custom commands para tu stack específico
-- [ ] Hooks configurados (pre-commit, etc)
-- [ ] Workflow de team definido
-- [ ] Métricas de costo monitoreadas
+**Recommendation:** Use both. They're complementary.
 
 ---
 
-## 🎓 Ejercicios de Práctica
+## ✅ Setup Checklist
 
-### Ejercicio 1: Exploración
+**Basic:**
+- [ ] Extension installed
+- [ ] API key configured
+- [ ] Claude panel open
+- [ ] Tested with simple prompt
+
+**Intermediate:**
+- [ ] Created 3+ custom commands
+- [ ] Configured .claudeignore
+- [ ] Understood model selection
+- [ ] Made 1 commit with Claude
+
+**Advanced:**
+- [ ] Custom commands for your specific stack
+- [ ] Configured hooks (pre-commit, etc)
+- [ ] Defined team workflow
+- [ ] Monitored cost metrics
+
+---
+
+## 🎓 Practice Exercises
+
+### Exercise 1: Exploration
 ```
-Objetivo: Familiarizarte con tu codebase
-Prompt: "Analiza la estructura del proyecto y dame un resumen
-        de qué hace cada directorio principal"
+Goal: Familiarize yourself with your codebase
+Prompt: "Analyze the project structure and give me a summary
+        of what each main directory does"
 ```
 
-### Ejercicio 2: Code Review
+### Exercise 2: Code Review
 ```
-Objetivo: Encontrar bugs con Claude
-Selecciona: Tu función más compleja
-Prompt: "/review" (o review manual si no tienes comando)
-```
-
-### Ejercicio 3: Refactoring
-```
-Objetivo: Mejorar legibilidad
-Selecciona: Función con >50 líneas
-Prompt: "Refactoriza esta función dividiéndola en submétodos
-        más pequeños. Mantén el comportamiento exacto."
+Goal: Find bugs with Claude
+Select: Your most complex function
+Prompt: "/review" (or manual review if you don't have the command)
 ```
 
-### Ejercicio 4: Testing
+### Exercise 3: Refactoring
 ```
-Objetivo: Aumentar coverage
-Selecciona: Función sin tests
-Prompt: "/test" (o genera tests manualmente)
-Luego: Ejecuta los tests generados
+Goal: Improve readability
+Select: Function with >50 lines
+Prompt: "Refactor this function dividing it into smaller submethods.
+        Keep the exact same behavior."
 ```
 
-### Ejercicio 5: Debugging Real
+### Exercise 4: Testing
 ```
-Objetivo: Resolver bug de tu backlog
-1. Reproduce el error
-2. Copia stack trace
-3. Prompt: "Tengo este error: [paste]. Investiga causa raíz."
-4. Sigue las sugerencias de Claude
-5. Verifica la fix
+Goal: Increase coverage
+Select: Function without tests
+Prompt: "/test" (or generate tests manually)
+Then: Run the generated tests
+```
+
+### Exercise 5: Real Debugging
+```
+Goal: Solve bug from your backlog
+1. Reproduce the error
+2. Copy stack trace
+3. Prompt: "I have this error: [paste]. Investigate root cause."
+4. Follow Claude's suggestions
+5. Verify the fix
 ```
 
 ---
 
-## 📚 Recursos Adicionales
+## 📚 Additional Resources
 
-**Documentación:**
+**Documentation:**
 - https://docs.anthropic.com/claude/docs
 - https://github.com/anthropics/claude-code
 
-**Comunidad:**
+**Community:**
 - Discord: discord.gg/anthropic
 - Reddit: r/ClaudeAI
 - Twitter: @AnthropicAI
 
-**Aprende más:**
+**Learn more:**
 - Anthropic Cookbook: https://github.com/anthropics/anthropic-cookbook
 - Prompt Engineering Guide: https://docs.anthropic.com/claude/docs/prompt-engineering
 
 ---
 
-## 🆘 Ayuda Rápida
+## 🆘 Quick Help
 
-**¿No funciona algo?**
-1. Verifica API key: Settings → Extensions → Claude Code
-2. Checa logs: Output → Claude Code (dropdown)
-3. Reinicia VSCode
-4. Reinstala extensión si persiste
+**Something not working?**
+1. Verify API key: Settings → Extensions → Claude Code
+2. Check logs: Output → Claude Code (dropdown)
+3. Restart VSCode
+4. Reinstall extension if it persists
 
-**¿Preguntas o bugs?**
+**Questions or bugs?**
 - GitHub Issues: https://github.com/anthropics/claude-code/issues
 - Discord #claude-code channel
 
 ---
 
-**¡Guardá este cheat sheet para consulta rápida! 🚀**
+**Save this cheat sheet for quick reference! 🚀**

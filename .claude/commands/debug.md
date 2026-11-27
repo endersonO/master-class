@@ -4,11 +4,11 @@ model: claude-sonnet-4-5-20250929
 
 # Debug Helper
 
-Modo debugging activado. Para el error/problema descrito:
+Debugging mode activated. For the described error/problem:
 
-1. **Reproduce** el contexto leyendo archivos relevantes
-2. **Analiza** la causa raíz (no solo síntomas)
-3. **Verifica** con logs, pruebas o ejecuciones
-4. **Propón** solución con explicación del "por qué"
+1. **Reproduce** the context by reading relevant files
+2. **Analyze** the root cause (not just symptoms)
+3. **Verify** with logs, tests, or executions
+4. **Propose** solution with explanation of the "why"
 
-Usa logging extensivo y valida cada paso antes de proponer cambios.
+Use extensive logging and validate each step before proposing changes.

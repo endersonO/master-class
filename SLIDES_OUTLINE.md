@@ -1,172 +1,172 @@
 # Slides Outline - Claude Code Master Class
 
-## Slide 1: Portada
-**Claude Code: De Tutorial a Práctica Real**
-- Tu nombre
-- Fecha
-- "1 hora de experiencia hands-on"
+## Slide 1: Cover
+**Claude Code: From Tutorial to Real Practice**
+- Your name
+- Date
+- "1 hour of hands-on experience"
 
 ---
 
-## Slide 2: ¿Qué NO es esta clase?
-❌ Repetir el tutorial de Anthropic
-❌ Teoría sin práctica
-❌ "Claude puede hacer todo"
+## Slide 2: What This Class Is NOT
+❌ Repeating Anthropic's tutorial
+❌ Theory without practice
+❌ "Claude can do everything"
 
-✅ Uso real en proyecto complejo (AICFL)
-✅ Configuraciones que SÍ importan
-✅ Errores comunes y cómo evitarlos
+✅ Real use in complex project (AICFL)
+✅ Configurations that DO matter
+✅ Common mistakes and how to avoid them
 
 ---
 
 ## Slide 3: Claude Web vs Claude Code
 
-| Característica | Claude Web | Claude Code |
+| Feature | Claude Web | Claude Code |
 |----------------|------------|-------------|
-| **Acceso** | Browser | VSCode integrado |
-| **Contexto** | Solo lo que copias | Todo el workspace |
-| **Edición** | Manual copy-paste | Directa en archivos |
-| **Git** | No integrado | Commits inteligentes |
-| **Terminal** | No | Sí (ejecución de tests, etc) |
-| **Costo** | Free/Pro ($20/mes) | API ($20-50/mes según uso) |
+| **Access** | Browser | VSCode integrated |
+| **Context** | Only what you copy | Entire workspace |
+| **Editing** | Manual copy-paste | Direct in files |
+| **Git** | Not integrated | Smart commits |
+| **Terminal** | No | Yes (test execution, etc) |
+| **Cost** | Free/Pro ($20/month) | API ($20-50/month depending on usage) |
 
 ---
 
-## Slide 4: Mi Caso Real - AICFL
-**Proyecto:** Sistema de Federated Learning adaptativo
-- **Complejidad:** 447 líneas en cluster_manager.py
-- **Desafío:** Estado distribuido, sincronización entre nodos
-- **Resultado:** Claude entendió patrones "FEDn v1.0" sin explicación
+## Slide 4: My Real Case - AICFL
+**Project:** Adaptive Federated Learning System
+- **Complexity:** 447 lines in cluster_manager.py
+- **Challenge:** Distributed state, node synchronization
+- **Result:** Claude understood "FEDn v1.0" patterns without explanation
 
 ```python
-# Ejemplo de complejidad manejada
+# Example of handled complexity
 def delete_phase(self):
     """Execute cluster deletion phase logic."""
-    # Coordination entre múltiples combiners
+    # Coordination between multiple combiners
     # Persistent storage pattern
     # Threshold-based deletion (DF/th_del)
 ```
 
 ---
 
-## Slide 5: La Regla de Oro
-# "Claude SIEMPRE lee antes de escribir"
+## Slide 5: The Golden Rule
+# "Claude ALWAYS reads before writing"
 
-**❌ Prompt malo:**
+**❌ Bad prompt:**
 ```
-Agrega logging al método delete_phase
-```
-
-**✅ Prompt bueno:**
-```
-Lee cluster_manager.py y agrega logging al método delete_phase
-siguiendo el patrón existente del self.logger
+Add logging to delete_phase method
 ```
 
-**Por qué:** Mantiene consistencia, entiende contexto, respeta estilo
+**✅ Good prompt:**
+```
+Read cluster_manager.py and add logging to delete_phase method
+following the existing self.logger pattern
+```
+
+**Why:** Maintains consistency, understands context, respects style
 
 ---
 
-## Slide 6: Comandos Esenciales
+## Slide 6: Essential Commands
 ```bash
-/help      # Ayuda completa
-/model     # Cambiar entre opus/sonnet/haiku
-/clear     # Nueva conversación (cambio de contexto)
-/memory    # Qué sabe del proyecto
+/help      # Complete help
+/model     # Switch between opus/sonnet/haiku
+/clear     # New conversation (context change)
+/memory    # What it knows about the project
 ```
 
-**Demo en vivo de cada uno**
+**Live demo of each one**
 
 ---
 
-## Slide 7: Custom Commands - El Verdadero Poder
+## Slide 7: Custom Commands - The True Power
 
 ```
 .claude/commands/
-├── opus.md       🧠 Arquitectura compleja
-├── sonnet.md     ⚖️ Trabajo diario
-├── haiku.md      ⚡ Tareas rápidas
+├── opus.md       🧠 Complex architecture
+├── sonnet.md     ⚖️ Daily work
+├── haiku.md      ⚡ Quick tasks
 ├── review.md     🔍 Code review
 ├── debug.md      🐛 Debugging
-├── doc.md        📝 Documentación
+├── doc.md        📝 Documentation
 ├── explain.md    👨‍🏫 Teaching mode
 └── test.md       🧪 Test generation
 ```
 
-**"Son como tener 8 asistentes especializados"**
+**"They're like having 8 specialized assistants"**
 
 ---
 
 ## Slide 8: Demo - Custom Command /review
 
-**Input:** Seleccionar código + `/review`
+**Input:** Select code + `/review`
 
-**Output esperado:**
+**Expected output:**
 ```
 🔴 CRITICAL:
-- Race condition en message collection (línea 234)
+- Race condition in message collection (line 234)
 
 🟡 MEDIUM:
-- N+1 queries en cluster data reads
-- Función _execute_deletion muy larga (70+ líneas)
+- N+1 queries in cluster data reads
+- _execute_deletion function too long (70+ lines)
 
 🟢 NICE TO HAVE:
-- Agregar type hints para cluster_data dict
+- Add type hints for cluster_data dict
 ```
 
 ---
 
 ## Slide 9: Model Selection Strategy
 
-| Modelo | Cuándo | Costo | Ejemplo |
+| Model | When | Cost | Example |
 |--------|--------|-------|---------|
-| **Opus 4.5** | Arquitectura nueva, algoritmos complejos | 💰💰💰 | "Diseña sistema de consensus distribuido" |
-| **Sonnet 3.5** | Día a día, refactors, reviews | 💰 | "Mejora legibilidad de esta función" |
-| **Haiku** | Docs, tests, repetitivos | 💸 | "Genera docstrings para todos los métodos" |
+| **Opus 4.5** | New architecture, complex algorithms | 💰💰💰 | "Design distributed consensus system" |
+| **Sonnet 3.5** | Day to day, refactors, reviews | 💰 | "Improve readability of this function" |
+| **Haiku** | Docs, tests, repetitive | 💸 | "Generate docstrings for all methods" |
 
-**Regla práctica:** Empieza con Sonnet, sube a Opus si se traba, baja a Haiku para tareas simples
+**Rule of thumb:** Start with Sonnet, upgrade to Opus if stuck, downgrade to Haiku for simple tasks
 
 ---
 
-## Slide 10: Plan Mode - Cuándo Usarlo
+## Slide 10: Plan Mode - When to Use It
 
-**SÍ usar Plan Mode:**
-- ❓ No sabes exactamente cómo implementar
-- 📁 Refactoring > 3 archivos
-- 🏗️ Arquitectura de feature nueva
-- 🤔 Múltiples enfoques posibles
+**YES use Plan Mode:**
+- ❓ Don't know exactly how to implement
+- 📁 Refactoring > 3 files
+- 🏗️ New feature architecture
+- 🤔 Multiple possible approaches
 
-**NO usar Plan Mode:**
-- ✏️ Cambios obvios/pequeños
-- 🐛 Bug fix simple
-- 📝 Documentación
+**NO use Plan Mode:**
+- ✏️ Obvious/small changes
+- 🐛 Simple bug fix
+- 📝 Documentation
 
-**Demo:** "Diseña sistema de backup antes de delete_phase"
+**Demo:** "Design backup system before delete_phase"
 
 ---
 
 ## Slide 11: Git Integration
 
-**Claude puede:**
-1. Analizar `git diff`
-2. Leer `git log` para estilo de commits
-3. Escribir mensajes contextuales
-4. Ejecutar `git commit` con Co-Authored-By
+**Claude can:**
+1. Analyze `git diff`
+2. Read `git log` for commit style
+3. Write contextual messages
+4. Execute `git commit` with Co-Authored-By
 
-**Demo en vivo:**
+**Live demo:**
 ```
-Prompt: "Crea un commit de este cambio"
+Prompt: "Create a commit of this change"
 
-Resultado:
+Result:
 ✅ git status
 ✅ git diff
-✅ Análisis del cambio
-✅ Commit message profesional
+✅ Change analysis
+✅ Professional commit message
 ```
 
 ---
 
-## Slide 12: .claudeignore - Optimización Crucial
+## Slide 12: .claudeignore - Crucial Optimization
 
 ```
 # Python
@@ -174,7 +174,7 @@ __pycache__/
 *.pyc
 .venv/
 
-# Data (muy grandes)
+# Data (very large)
 *.csv
 *.parquet
 data/
@@ -184,10 +184,10 @@ data/
 checkpoints/
 ```
 
-**Beneficios:**
-- ⚡ Búsquedas más rápidas
-- 💰 Menos tokens = menos costo
-- 🎯 Mejor enfoque (sin ruido)
+**Benefits:**
+- ⚡ Faster searches
+- 💰 Less tokens = less cost
+- 🎯 Better focus (no noise)
 
 ---
 
@@ -195,137 +195,137 @@ checkpoints/
 
 **1. Context Comments**
 ```python
-# @claude: Esta función es crítica, cuidado con breaking changes
+# @claude: This function is critical, careful with breaking changes
 def critical_function():
     pass
 ```
 
-**2. Shift+Enter** → Multi-línea sin enviar
+**2. Shift+Enter** → Multi-line without sending
 
-**3. Selection matters** → Código seleccionado = automáticamente en contexto
+**3. Selection matters** → Selected code = automatically in context
 
-**4. Drag & Drop** → Imágenes/diagramas → Claude los analiza
+**4. Drag & Drop** → Images/diagrams → Claude analyzes them
 
 ---
 
-## Slide 14: Troubleshooting - Top 5 Problemas
+## Slide 14: Troubleshooting - Top 5 Problems
 
-| Problema | Solución |
+| Problem | Solution |
 |----------|----------|
-| "Modificó archivo equivocado" | Selecciona código o menciona path exacto |
-| "No encuentra mi función" | `/memory` para ver indexación |
-| "Indentación rota" | `"Usa exactamente 4 espacios"` |
-| "Muy verboso" | `"Responde en max 3 bullet points"` |
-| "¿Cómo deshago?" | `git checkout --` o Cmd+Z |
+| "Modified wrong file" | Select code or mention exact path |
+| "Can't find my function" | `/memory` to check indexing |
+| "Broken indentation" | `"Use exactly 4 spaces"` |
+| "Too verbose" | `"Respond in max 3 bullet points"` |
+| "How to undo?" | `git checkout --` or Cmd+Z |
 
 ---
 
 ## Slide 15: FAQ
 
-**¿Cuánto cuesta?**
-$20-50/mes para desarrollo activo. Tips: usa Haiku, configura .claudeignore
+**How much does it cost?**
+$20-50/month for active development. Tips: use Haiku, configure .claudeignore
 
-**¿Es seguro?**
-Sí. Tu código NO se usa para entrenamiento (API comercial)
+**Is it safe?**
+Yes. Your code is NOT used for training (commercial API)
 
-**¿Offline?**
-No, requiere API de Anthropic
+**Offline?**
+No, requires Anthropic API
 
-**¿Reemplaza Copilot?**
-Complementario. Copilot = autocompletado. Claude = arquitectura/debugging
-
----
-
-## Slide 16: Caso Real - Bug en AICFL
-
-**Problema:**
-Clusters vacíos se eliminaban inmediatamente → race conditions
-
-**Solución con Claude:**
-```
-Prompt: "Los clusters vacíos deberían usar DF/th_del
-también, no eliminarse inmediatamente"
-
-Resultado: ✅ Modificó lógica correctamente
-          ✅ Mantuvo patrón existente
-          ✅ Agregó comentarios explicativos
-```
-
-**Tiempo:** 2 minutos vs ~30 minutos manualmente
+**Replace Copilot?**
+Complementary. Copilot = autocompletion. Claude = architecture/debugging
 
 ---
 
-## Slide 17: Recursos
+## Slide 16: Real Case - AICFL Bug
 
-**Oficial:**
+**Problem:**
+Empty clusters deleted immediately → race conditions
+
+**Solution with Claude:**
+```
+Prompt: "Empty clusters should use DF/th_del
+too, not be deleted immediately"
+
+Result: ✅ Modified logic correctly
+          ✅ Maintained existing pattern
+          ✅ Added explanatory comments
+```
+
+**Time:** 2 minutes vs ~30 minutes manually
+
+---
+
+## Slide 17: Resources
+
+**Official:**
 - https://docs.anthropic.com/claude/docs
 - https://github.com/anthropics/claude-code
 
-**Mi configuración de ejemplo:**
-- github.com/[tu-repo]/claude-configs
+**My example configuration:**
+- github.com/[your-repo]/claude-configs
 - Custom commands
 - .claudeignore templates
 
-**Comunidad:**
+**Community:**
 - Discord: discord.gg/anthropic
 
 ---
 
-## Slide 18: Tarea Post-Clase
+## Slide 18: Post-Class Task
 
-**Para hoy/mañana:**
-1. ✅ Instalar Claude Code
-2. ✅ Configurar 3 custom commands mínimo
-3. ✅ Crear .claudeignore
-4. ✅ Hacer 1 commit con Claude
+**For today/tomorrow:**
+1. ✅ Install Claude Code
+2. ✅ Configure 3 custom commands minimum
+3. ✅ Create .claudeignore
+4. ✅ Make 1 commit with Claude
 
-**Para esta semana:**
-1. Usar Plan Mode para 1 feature compleja
-2. Comparar costos: Opus vs Sonnet vs Haiku
-3. Compartir tu mejor custom command en Discord
+**For this week:**
+1. Use Plan Mode for 1 complex feature
+2. Compare costs: Opus vs Sonnet vs Haiku
+3. Share your best custom command on Discord
 
 ---
 
-## Slide 19: Mensaje Final
+## Slide 19: Final Message
 
-# Claude Code amplifica tu expertise, no la reemplaza
+# Claude Code amplifies your expertise, doesn't replace it
 
-**Es tu:**
-- 🔍 Code reviewer 24/7
-- 📚 Explorador de codebases desconocidos
-- ⚡ Prototipador rápido
-- 👨‍🏫 Mentor para aprender patrones
+**It's your:**
+- 🔍 24/7 code reviewer
+- 📚 Unknown codebase explorer
+- ⚡ Rapid prototyper
+- 👨‍🏫 Mentor for learning patterns
 
-**Las claves:**
-1. **Contexto claro** → comandos custom, prompts específicos
-2. **Iteración** → no esperes perfección en el primer intento
-3. **Validación** → TÚ eres responsable del código final
+**The keys:**
+1. **Clear context** → custom commands, specific prompts
+2. **Iteration** → don't expect perfection on first try
+3. **Validation** → YOU are responsible for the final code
 
 ---
 
 ## Slide 20: Q&A
 
-# ¿Preguntas?
+# Questions?
 
-**Contáctame:**
-- Email: [tu email]
-- GitHub: [tu usuario]
-- Discord: [tu usuario]
+**Contact me:**
+- Email: [your email]
+- GitHub: [your user]
+- Discord: [your user]
 
-**Recursos compartidos:**
-- Repositorio con ejemplos
-- Grabación de esta clase
-- Guía detallada (PDF)
+**Shared resources:**
+- Repository with examples
+- Recording of this class
+- Detailed guide (PDF)
 
 ---
 
-## Slide Extra: Métricas de Éxito
+## Extra Slide: Success Metrics
 
-**Si hoy aprendiste a:**
-- ✅ Configurar Claude Code básico
-- ✅ Usar /model para cambiar contextos
-- ✅ Crear 1 custom command
-- ✅ Entender cuándo usar cada modelo
-- ✅ Integrar con tu workflow git
+**If today you learned to:**
+- ✅ Configure basic Claude Code
+- ✅ Use /model to switch contexts
+- ✅ Create 1 custom command
+- ✅ Understand when to use each model
+- ✅ Integrate with your git workflow
 
-**¡La clase fue exitosa! 🎉**
+**The class was successful! 🎉**

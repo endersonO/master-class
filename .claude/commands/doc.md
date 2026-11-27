@@ -4,11 +4,11 @@ model: claude-3-5-haiku-20241022
 
 # Documentation Generator
 
-Genera documentación clara y concisa para el código seleccionado:
+Generate clear and concise documentation for the selected code:
 
-- **Docstrings** siguiendo estándares (Google/NumPy para Python)
-- **Comentarios inline** solo donde el código no es auto-explicativo
-- **Type hints** si faltan (Python 3.9+)
-- **README sections** si se solicita
+- **Docstrings** following standards (Google/NumPy for Python)
+- **Inline comments** only where code is not self-explanatory
+- **Type hints** if missing (Python 3.9+)
+- **README sections** if requested
 
-Mantén el estilo existente del proyecto. Sé técnico pero accesible.
+Maintain the existing project style. Be technical but accessible.
